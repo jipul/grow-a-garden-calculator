@@ -1,0 +1,878 @@
+ body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%) !important;
+      color: #333 !important;
+      padding: 20px;
+      margin: 0;
+    }
+    .container {
+      background: #ffffff !important;
+      padding: 30px;
+      border-radius: 16px;
+      max-width: 100%; 
+      margin: auto;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    input[type="number"] {
+      padding: 12px 14px;
+      font-size: 16px;
+      width: 150px;
+      border: 1px solid #ddd !important;
+      background: #f9f9f9 !important;
+      color: #333 !important;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #4a90e2 !important;
+      box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+    }
+    .result {
+      font-size: 64px;
+      margin-top: 20px;
+      color: #4a90e2;
+      font-weight: bold;
+    }
+    input, button {
+      background: #f9f9f9 !important;
+      color: #333 !important;
+      border: 1px solid #ddd !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    button {
+      font-size: 16px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      background: #f0f0f0 !important;
+    }
+    button:hover {
+      background: #e0e0e0 !important;
+      border-color: #999 !important;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+	
+    #modifiers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      overflow-y: auto;
+      max-height: calc(5.5 * 48px + 10px);
+    }
+    .fruit-button img {
+      width: 64px;
+      height: 64px;
+      opacity: 0.7;
+      border: none;
+    }
+    .fruit-button.active {
+      box-shadow: 0 0 12px 3px #4a90e2;
+      border: 2px solid #4a90e2;
+    }
+    .modifier-button {
+      margin: 5px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background-color: #f0f0f0 !important;
+      color: #333 !important;
+      border: 1px solid #ddd !important;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .modifier-button:hover {
+      background-color: #e8e8e8 !important;
+      border-color: #999 !important;
+    }
+    .modifier-button.active {
+      box-shadow: 0 0 12px 2px #4a90e2;
+      background-color: #e3f2fd !important;
+      border-color: #4a90e2 !important;
+    }
+    .modifier-button.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .bronto-bonus-btn {
+      padding: 10px 16px;
+      margin: 5px;
+      border-radius: 6px;
+      background-color: #404040;
+      color: #e0e0e0;
+      border: 2px solid #666;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .bronto-bonus-btn:hover {
+      background-color: #505050;
+      border-color: #888;
+    }
+    .category-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .category-toggle-button {
+      font-size: 16px;
+      padding: 12px 24px;
+      background-color: #f0f0f0 !important;
+      border: 2px solid #ddd !important;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      color: #333 !important;
+      font-weight: 500;
+    }
+    .category-toggle-button:hover {
+      background-color: #e8e8e8 !important;
+      border-color: #999 !important;
+    }
+    .category-toggle-button.active {
+      transform: scale(1.02);
+      background-color: #4a90e2 !important;
+      border-color: #4a90e2 !important;
+      color: white !important;
+      box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    }
+	  .fruit-button.active {
+  box-shadow: 0 0 10px 3px #bdfc9a;
+  border: 2px solid #bdfc9a;
+}
+    .category-toggle-button.active {
+      transform: scale(1.05);
+      background-color: #4a4a4a;
+      border-color: #bdfc9a;
+    }
+	.category-toggle-button.bee-glow {
+  box-shadow: 0 0 8px 4px yellow;
+  border-color: yellow;
+}
+    .fruit-button span {
+      text-transform: capitalize;
+      color: #333;
+      font-weight: 500;
+    }
+    .category-wrapper {
+      position: relative;
+      height: 550px; 
+      overflow: visible;
+      margin-bottom: 20px;
+    }
+
+.category-toggle-button.bee-default-glow {
+  box-shadow: 0 0 12px 4px yellow;
+  border-color: yellow;
+}
+
+.category-toggle-button.active {
+  transform: scale(1.05);
+  background-color: #4a4a4a;
+  border-color: #bdfc9a;
+  box-shadow: 0 0 10px 4px #bdfc9a;
+}
+
+.category-toggle-button.active.bee-default-glow {
+  box-shadow: 0 0 10px 4px #bdfc9a;
+  border-color: #bdfc9a;
+}
+.category-content {
+  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  flex-wrap: wrap;
+  gap: 10px;
+  display: none !important;
+  transition: opacity 0.3s ease-in-out;
+  z-index: 0; 
+  padding-bottom: 10px;
+  visibility: hidden !important;
+  height: 0;
+  overflow: hidden;
+}
+.category-content.active {
+  display: block !important;
+  visibility: visible !important;
+  height: auto;
+  overflow: visible;
+}
+
+.google-form {
+  width: 100%;
+  height: 500px;
+  border: none;
+  display: block;
+  margin: 0 auto;
+}
+
+.desktop-ad {
+  width: 100%;
+  max-width: 320px;
+  margin: 20px auto 0;
+  text-align: center;
+}
+.form-ad-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.form-ad-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+}
+.input-group {
+   display: flex;         
+  flex-direction: row;  
+  gap: 1rem;            
+  flex-wrap: nowrap;    
+  align-items: center; 
+}
+
+.input-block {
+display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  margin: 2px 5px
+}
+
+.input-block.small {
+  flex: 0 1 75px;
+}
+
+.input-block.large {
+  flex: 1 1 100px;
+}
+
+.input-block input[type="number"],
+.input-block input[type="range"] {
+  font-size: 18px;
+  padding: 8px;
+  background: #2e2e2e;
+  color: #e0e0e0;
+  border: 1px solid #444;
+  border-radius: 6px;
+  max-width: 200px;
+}
+
+.input-block label {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+#sliderValueLabel {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+#layoutContainer.layout-side-by-side {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+#layoutContainer.layout-side-by-side .left-panel,
+#layoutContainer.layout-side-by-side .right-panel {
+  flex: 1;
+min-width: 0;
+}
+#layoutContainer.layout-default .left-panel,
+#layoutContainer.layout-default .right-panel {
+  width: 100%;
+}
+
+#layoutToggleBtn {
+  display: block;
+}
+
+#layoutContainer.layout-side-by-side .left-panel {
+  max-height: calc(100vh - 60px); /* adjust if header/button takes more space */
+  overflow-y: auto;
+  padding-right: 10px;
+  box-sizing: border-box;
+}
+
+.ad-slot-wrapper {
+  width: 100%;
+  max-width: 320px;
+  min-height: 100px;
+  margin-top: 20px;
+}
+
+@media (max-width: 1079px) {
+  .category-content {
+    max-height: 400px; /* or whatever fits your layout */
+    overflow-y: auto;
+    padding-right: 10px; /* optional: avoid scrollbar overlap */
+  }
+}
+
+.top-controls {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  z-index: 1000;
+}
+
+#layoutContainer.layout-side-by-side .category-toggle-button:first-child {
+  margin-left: 10px; /* or more, adjust as needed */
+}
+
+.modifier-button.active.rainbow {
+  box-shadow:
+    0 0 4px #ff0000,
+    0 0 8px #ff9900,
+    0 0 12px #33cc33,
+    0 0 16px #3399ff,
+    0 0 20px #9900cc;
+}
+
+.modifier-button.active.gold { box-shadow: 0 0 10px 3px gold; }
+.modifier-button.active.pollinated { box-shadow: 0 0 10px 3px #ffaa1c; }
+.modifier-button.active.celestial { box-shadow: 0 0 10px 3px #f04ac3; }
+.modifier-button.active.moonlit { box-shadow: 0 0 10px 3px #999dff; }
+.modifier-button.active.burnt { box-shadow: 0 0 10px 2px #444, 0 0 2px 1px white;}
+.modifier-button.active.shocked { box-shadow: 0 0 10px 3px #ffe66d; }
+.modifier-button.active.disco { box-shadow: 0 0 10px 3px #f48fd6; }
+.modifier-button.active.choc { box-shadow: 0 0 10px 3px #3d2218; }
+.modifier-button.active.zombified { box-shadow: 0 0 10px 3px #4bb973; }
+.modifier-button.active.honeyglazed { box-shadow: 0 0 10px 3px #ffc94d; }
+.modifier-button.active.molten { box-shadow: 0 0 10px 3px #e76a0b; }
+.modifier-button.active.frozen,
+.modifier-button.active.chilled { box-shadow: 0 0 10px 3px #72bff5; }
+.modifier-button.active.wet { box-shadow: 0 0 10px 3px #66b6e3; }
+.modifier-button.active.meteoric { box-shadow: 0 0 10px 3px #403483; }
+.modifier-button.active.heavenly { box-shadow: 0 0 10px 3px #F2EB99; }
+.modifier-button.active.bloodlit { box-shadow: 0 0 10px 3px #B00000; }
+.modifier-button.active.voidtouched { box-shadow: 0 0 10px 3px #D24CFF; }
+.modifier-button.active.plasma { box-shadow: 0 0 10px 3px #9D2D6F; }
+.modifier-button.active.cooked { box-shadow: 0 0 10px 3px #CC6000; }
+.modifier-button.active.windstruck { box-shadow: 0 0 10px 3px #A2B9D1; }
+.modifier-button.active.sundried { box-shadow: 0 0 10px 3px #CF5D00; }
+.modifier-button.active.alienlike { box-shadow: 0 0 10px 3px #5CC6B1; }
+.modifier-button.active.verdant { box-shadow: 0 0 10px 3px #386F28; }
+.modifier-button.active.paradisal { box-shadow: 0 0 10px 3px #9DC237; }
+.modifier-button.active.galactic { box-shadow: 0 0 10px 3px #A96CD4; }
+.modifier-button.active.sandy { box-shadow: 0 0 10px 3px #D4BF8D; }
+.modifier-button.active.clay { box-shadow: 0 0 10px 3px #966450; }
+.modifier-button.active.ceramic { box-shadow: 0 0 10px 3px #EAB892; }
+.modifier-button.active.aurora { box-shadow: 0 0 10px 3px #6258AC; }
+.modifier-button.active.twisted { box-shadow: 0 0 10px 3px #B8B8B8; }
+.modifier-button.active.cloudtouched { box-shadow: 0 0 10px 3px #DEFCFC; }
+.modifier-button.active.ancientamber { box-shadow: 0 0 10px 3px #893314; }
+.modifier-button.active.amber { box-shadow: 0 0 10px 3px #FFC000; }
+.modifier-button.active.fried { box-shadow: 0 0 10px 3px #974D1C; }
+.modifier-button.active.oldamber { box-shadow: 0 0 10px 3px #AC6E5E; }
+.modifier-button.active.friendbound { box-shadow: 0 0 10px 3px #E9267E; }
+.modifier-button.active.tempestous {box-shadow: 0 0 10px 3px #8CA0B1; }
+.modifier-button.active.infected {box-shadow: 0 0 10px 3px #43A700; }
+.modifier-button.active.tranquil {box-shadow: 0 0 10px 3px #FFFFFF; }
+.modifier-button.active.radioactive {box-shadow: 0 0 10px 3px #62FF00; }
+.modifier-button.active.corrupt {box-shadow: 0 0 10px 3px #B0171A; }
+.modifier-button.active.sliced {box-shadow: 0 0 10px 3px #DFDFDF; }
+.modifier-button.active.junkshock {box-shadow: 0 0 10px 3px #93F700; }
+.modifier-button.active.oil {box-shadow: 0 0 10px 3px #32324B; }
+.modifier-button.active.subzero {box-shadow: 0 0 10px 3px #00FFFF; }
+.modifier-button.active.jackpot {box-shadow: 0 0 10px 3px #84F570; }
+.modifier-button.active.silver {box-shadow: 0 0 10px 3px #C0C0C0; }
+.modifier-button.active.acidic {box-shadow: 0 0 10px 3px #8cf947; }
+.modifier-button.active.sauce {box-shadow: 0 0 10px 3px #C62D23; }
+.modifier-button.active.boil {box-shadow: 0 0 10px 3px #8CF947; }
+.modifier-button.active.aromatic {box-shadow: 0 0 10px 3px #8D8130; }
+.modifier-button.active.touchdown {box-shadow: 0 0 10px 3px #CB5F00; }
+.modifier-button.active.meatball {box-shadow: 0 0 10px 3px #843431; }
+.modifier-button.active.blitzshock {box-shadow: 0 0 10px 3px #00BBEF; }
+.modifier-button.active.pasta {box-shadow: 0 0 10px 3px #E5CC84; }
+.modifier-button.active.static {box-shadow: 0 0 10px 3px #FDFDDF; }
+.modifier-button.active.spaghetti {box-shadow: 0 0 10px 3px #F8BA8E; }
+.modifier-button.active.bloom {box-shadow: 0 0 10px 3px #97C738; }
+.modifier-button.active.eclipsed {box-shadow: 0 0 10px 3px #24405A; }
+.modifier-button.active.fortune { box-shadow: 0 0 10px 3px gold; }
+.modifier-button.active.lightcycle { box-shadow: 0 0 10px 3px #FFFFFF; }
+.modifier-button.active.brainrot { box-shadow: 0 0 10px 3px #FD6B6D; }
+.modifier-button.active.warped { box-shadow: 0 0 10px 3px #BD33FB; }
+.modifier-button.active.maelstrom { box-shadow: 0 0 10px 3px #0F43D7; }
+.modifier-button.active.gloom { box-shadow: 0 0 10px 3px #444564; }
+.modifier-button.active.cosmic { box-shadow: 0 0 10px 3px #8B8ECA; }
+.modifier-button.active.stormcharged { box-shadow: 0 0 10px 3px #8CBED5; }
+.modifier-button.active.glitched { box-shadow: 0 0 10px 3px #D053C6; }
+.modifier-button.active.glimmering { box-shadow: 0 0 10px 3px #FF87F5; } 
+.modifier-button.active.abyssal { box-shadow: 0 0 10px 3px #44136E; } 
+.modifier-button.active.infernal { box-shadow: 0 0 10px 3px #81DD62; }
+.modifier-button.active.flaming { box-shadow: 0 0 10px 3px #B44419; }
+.modifier-button.active.cracked{ box-shadow: 0 0 10px 3px #70695F; }
+.modifier-button.active.luminous { box-shadow: 0 0 10px 3px #5A90D1; }
+.modifier-button.active.corrosive { box-shadow: 0 0 10px 3px #69DC3D; }
+.modifier-button.active.gnomed  { box-shadow: 0 0 10px 3px #3D8CBC; } 
+
+
+@keyframes rainbowText {
+  0%   { color: red; }
+  33%  { color: blue; }
+  66%  { color: green; }
+  100% { color: red; }
+}
+
+.rainbow-animated {
+  animation: rainbowText 3s infinite ease-in-out;
+  font-weight: bold;
+}
+
+#mutationBreakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 75%;
+}
+
+#mutationBreakdown span {
+  white-space: nowrap;
+}
+
+#owlXpInputs {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  overflow: visible;
+  max-height: unset;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 10px 2px rgba(255, 255, 0, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 20px 5px rgba(255, 255, 0, 1);
+  }
+  100% {
+    box-shadow: 0 0 10px 2px rgba(255, 255, 0, 0.7);
+  }
+}
+
+.glow-highlight {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+  border: 2px solid #ffd700;
+  border-radius: 6px;
+}
+
+.adsbygoogle[data-ad-format="autorelaxed"] {
+  display: none !important;
+}
+
+@media (min-width: 1080px) {
+  .right-banner-ad {
+    position: fixed;
+    top: 100px;
+    right: 0;
+    width: 10vw;
+    max-width: 160px;
+    height: auto;
+    z-index: 1000;
+    display: block;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+}
+
+/* Hide on mobile */
+@media (max-width: 900px) {
+  .right-banner-ad {
+    display: none;
+  }
+}
+
+#layoutContainer.layout-side-by-side .category-content.active {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  grid-auto-rows: 110px; /* Fixed row height */
+  gap: 10px;
+  padding-right: 10px;
+  overflow-y: auto;
+  max-height: calc(110px * 6 + 50px); /* 6 rows + gap + scrollbar room */
+}
+
+#footer-ad {
+  min-height: 100px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .category-toggle {
+    display: none !important;
+  }
+
+  .mobile-only-category {
+    display: block !important;
+  }
+}
+
+.disclaimer-instructions-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    padding: 24px 32px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    font-size: 14px;
+    text-align: left;
+    gap: 0;
+  }
+  .disclaimer-section {
+    width: 50%;
+    padding-right: 24px;
+  }
+  .instructions-section {
+    width: 50%;
+    padding-left: 24px;
+  }
+  .divider {
+    width: 1px;
+    background-color: #444;
+    margin: 0 24px;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .disclaimer-instructions-bar {
+      flex-direction: column;
+      gap: 16px; /* vertical spacing */
+    }
+    .disclaimer-section,
+    .instructions-section {
+      width: 100% !important;
+      padding: 0 !important;
+    }
+    .divider {
+      display: none; /* hide vertical divider on mobile */
+    }
+  }
+
+
+#layoutContainer.layout-side-by-side .category-content.active {
+   display: grid !important;
+   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Increase the min width */
+   grid-auto-rows: minmax(110px, auto); /* Allow dynamic row height */
+   gap: 10px;
+   padding-right: 10px;
+   overflow-y: auto;
+   max-height: calc(110px * 6 + 50px); /* Adjust number of visible rows if needed */
+}
+
+.pet-xp-section, .pet-weight-section, .hatch-speed-section {
+   height: auto;
+   overflow-y: visible;
+}
+
+.ability-button.active {
+  border: 2px solid #90ee90;
+  background-color: #123c12;
+  box-shadow: 0 0 10px 2px #90ee90;
+}
+
+  .category-content.active:has(#petAbilityButtons) {
+    margin-top: 20px;
+  }
+
+  /* Limit pet ability grid */
+  #petAbilityButtons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    grid-auto-rows: 100px;
+    gap: 10px;
+    max-height: calc(150px * 2.5 + 20px); /* ~2.5 rows */
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  #petAbilityButtons::after {
+    content: "⬇ Scroll for more pets ⬇";
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: #aaa;
+    margin-top: 8px;
+  }
+}
+
+/* Events dropdown — use same look as .category-toggle-button */
+.events-dropdown { position: relative; display: inline-block; }
+.events-dropdown > .category-toggle-button { /* inherits your category button styles */
+  display: inline-flex;
+  align-items: center;
+}
+.events-menu {
+  display: none;
+  position: absolute;
+  left: 0; top: 100%;
+  background: #1f1f1f;
+  border: 1px solid #444;
+  border-radius: 8px;
+  min-width: 240px;
+  max-height: 60vh;
+  overflow-y: auto;
+  z-index: 20;
+  padding: 6px;
+}
+.events-menu.show { display: block; }
+.events-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 8px 10px;
+  color: #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.events-menu button:hover { background: #2a2a2a; }
+
+
+/* Force the dropdown to float under the trigger using fixed positioning */
+.events-menu.portal {
+  position: fixed !important;
+  left: 0;            /* will be set inline by JS */
+  top: 0;             /* will be set inline by JS */
+  min-width: 240px;   /* will be set inline by JS to at least trigger width */
+  z-index: 9999;      /* float above everything */
+}
+
+/* --- Pet Ability layout & styling --- */
+
+/* Make this category use our custom layout instead of the generic grid */
+.category-content.active:has(#petAbilityButtons) {
+  display: block !important;
+  margin-top: 20px;
+}
+
+.pet-ability-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.1fr) minmax(340px, 1.6fr);
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.pet-ability-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Search bar */
+#petSearch {
+  width: 95%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #111;
+  color: #eee;
+  font-size: 14px;
+}
+
+/* Uniform grid of pet buttons – slightly bigger, more rows visible */
+#petAbilityButtons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  grid-auto-rows: 130px;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 540px;    /* shows more rows at once */
+  padding-right: 8px;
+}
+
+#petAbilityButtons::after {
+  content: "Scroll for more pets";
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  color: #aaa;
+  margin-top: 8px;
+}
+
+/* Base pet button style */
+.ability-button {
+  border: 1px solid #444;
+  background: #151515;
+  border-radius: 12px;
+  padding: 8px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    border-color 0.08s ease,
+    background 0.08s ease;
+}
+
+.ability-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  border-color: #888;
+}
+
+.ability-button img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.ability-button span {
+  font-size: 12px;
+  color: #ddd;
+  text-transform: capitalize;
+}
+
+/* Right side: calc menu + results */
+.pet-ability-right {
+  min-width: 0;
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+#petAbilityOutput {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Make the "Calculations" card always visible at the top while scrolling results */
+#petAbilityOutput .ability-controls {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #111;
+  border-radius: 10px;
+  border: 1px solid #333;
+  padding: 10px 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pet-calc-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ability-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.ability-row-title {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.ability-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.ability-pill-group label {
+  background: #191919;
+  border-radius: 999px;
+  padding: 4px 8px;
+  border: 1px solid #333;
+  font-size: 12px;
+}
+
+.ability-pill-group input {
+  margin-right: 4px;
+}
+
+.pet-calc-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #4caf50;
+  background: #145214;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pet-calc-btn:hover {
+  filter: brightness(1.1);
+}
+
+.pet-calc-hint {
+  font-size: 12px;
+  color: #aaa;
+  margin-left: 8px;
+}
+
+/* Nicer results box */
+#petAbilityResults {
+  background: #111;
+  border-radius: 10px;
+  border: 1px solid #333;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+#petAbilityResults h4 {
+  margin: 8px 0 4px;
+}
+
+#petAbilityResults p {
+  margin: 2px 0 6px;
+}
+
+/* Mobile fallback: stack instead of side-by-side */
+@media (max-width: 900px) {
+  .pet-ability-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-ability-right,
+  #petAbilityButtons {
+    max-height: none;
+  }
+
+  #petAbilityOutput .ability-controls {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+.displaybox-value {
+  color: #ffd54f;       /* bright yellow-gold to pop on dark background */
+  font-weight: 600;
+}

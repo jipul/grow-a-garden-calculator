@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Want to know what your pets weight,or even ability will be at max age?Or what value your plants will have?Use this fanmade tool to help you with any value concerns!" name="description"/>
+<link href="images/icon.png" rel="icon" type="image/png"/>
+<meta charset="utf-8"/>
+<link href="css/general_modern.css" rel="stylesheet"/>
+<link href="css/desktop.css" media="(min-width: 900px)" rel="stylesheet"/>
+<link href="css/mobile.css" media="(max-width: 899px)" rel="stylesheet"/>
+<link href="css/pets-enhanced.css?v=2.0" rel="stylesheet"/>
+<script src="https://dn0qt3r0xannq.cloudfront.net/growagardencalculator-EqTQ48HHP6/growagardencalculator-longform/prebid-load.js"></script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZTY553FKN"></script>
+
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3ZTY553FKN');
+</script>
+
+<title>Grow a Garden Calculator</title>
+
+
+</meta>
+
+<div style="display: flex; justify-content: center; align-items: center; margin-top: 20px;">
+    <h1 style="font-size: 56px; margin: 0; display: flex; align-items: center; gap: 10px;">
+     
+      Grow a Garden Calculator
+    </h1>
+  </div>
+
+</div>
+
+</header>
+
+<div class="container layout-default" id="layoutContainer"><div class="left-panel" id="plantPanel">
+<div class="section-title">Choose a Category and the pet calculation you want</div><input id="plantSearch" placeholder="Search for a plant..." style="display: none; padding: 8px; font-size: 16px; width: 100%; max-width: 400px; margin-bottom: 10px; border-radius: 6px; background: #f9f9f9 !important; color: #333 !important; border: 1px solid #ddd !important;" type="text"/>
+<div class="category-toggle" id="categoryButtons"></div>
+<div class="mobile-only-category" style="display: none; margin-bottom: 12px;">
+
+  <div id="mobileDropdownWrapper" class="custom-mobile-dropdown">
+  <button id="openMobileDropdownBtn">Select Category ▼</button>
+  <div id="customDropdownContent" class="hidden">
+    <div class="dropdown-columns">
+      <div class="dropdown-column">
+        <strong>🐾 Pets</strong>
+        <ul>
+          <li data-category="Calculate Bronto">Calculate Bronto</li>
+          <li data-category="Egg Hatch Speed">Egg Hatch Speed</li>
+          <li data-category="Pet Weight by Age">Pet Weight by Age</li>
+          <li data-category="Pet Ability">Pet Ability</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="category-wrapper">
+<div id="categoryContents"></div>
+</div></div><div class="right-panel" id="calculatorPanel"><div id="mainCalculator">
+
+
+<div class="section-title" style="margin-top: 36px; padding-bottom: 4px; margin: 0;">Modifiers 
+<button id="showMutationInfoBtn" style="margin-left: 10px; margin-bottom: 10px;">
+  How to get each mutation?
+</button>
+<button id="sortMutationsBtn" style="margin-left: 10px; margin-bottom: 10px;">
+Sort by Value (Descending)</button>
+<button id="sortAlphabeticalBtn" style="margin-left: 10px; margin-bottom: 10px;">
+Sort Alphabetically
+</button>
+<button id="toggleAdminMutationsBtn" style="margin-left: 10px; margin-bottom: 10px;">
+  Hide Admin Mutations
+</button>
+<br>
+<input
+  id="mutationSearch"
+  placeholder="Search for a mutation..."
+  style="padding: 6px; font-size: 14px; width: 100%; max-width: 400px; margin-bottom: 10px; border-radius: 6px; background: #2e2e2e; color: #e0e0e0; border: 1px solid #444;"
+  type="text"
+/>
+</div>
+<div class="row" id="modifiers"></div>
+
+<div id="selectedModifiersFormulaExplain" style="margin-top: 4px; font-size: 14px; color: #ccc;">(Rainbow/Gold) Ãƒâ€” (1 + Sum of Modifiers ÷ Number of Modifiers)</div>
+<div id="selectedModifiersDisplay" style="margin-top: 10px; font-size: 16px; color: #bdfc9a;"></div>
+<button onclick="clearMutations()" style="margin-top: 20px;">Clear Mutations</button>
+<button onclick="activateMaxMutations()" style="margin-top: 20px; margin-left: 10px;">Max Mutations</button>
+<h1 style="text-align: left; font-size: 24px; margin-top: 10px;">Input weight:</h1>
+
+<div class="input-group">
+<div class="input-block small">
+<label for="weight">Weight (kg):</label>
+<input id="weight" max="100000" min="0" onfocus="clearOnFirstFocus(this)" oninput="debouncedCalculateValue(); updateSelectedModifiersDisplay()" step="0.01" type="number" value="1.00"/>
+</div>
+<div class="input-block small">
+<label for="plantAmount">Amount of plants:</label>
+<input id="plantAmount" max="200" min="1" oninput="debouncedCalculateValue()" type="number" value="1"/>
+</div>
+<div class="input-block large">
+<label for="weightSlider">Friend Boost:</label>
+<input id="weightSlider" max="5" min="0" oninput="updateSliderLabel(); debouncedCalculateValue()" step="1" type="range" value="0"/>
+<span id="sliderValueLabel">0%</span>
+</div>
+</div>
+<div id="mutationBreakdown" style="margin-top: 10px; font-size: 18px; color: #bdfc9a;"></div>
+<div class="result" id="value">$0</div>
+<button id="addToListBtn" style="margin-top: 10px;">Add Plant value to list</button>
+<ul id="plantList" style="margin-top: 10px; color: #bdfc9a; font-size: 16px; list-style-type: none; padding-left: 0;"></ul>
+<div id="finalValueDisplay" style="margin-top: 10px; font-size: 24px; color: #ffd700;"></div>
+<button id="toggleValueModeBtn"  style="margin-top: 20px; margin-left: 10px;">Toggle Value to Weight Mode</button>
+
+<div id="valueToWeightBox" style="margin-top: 20px; display: none;">
+  <div class="input-block small">
+    <label for="valueInput" style="font-size: 16px;"><strong>Input Value(SELECT MUTATIONS ABOVE) ($):</strong></label>
+    <input
+  type="text"
+  id="valueInput"
+  placeholder="Enter value (e.g. 1,000,000)"
+  style="width: 200px; height: 40px; font-size: 16px; padding: 5px 10px;">
+  </div>
+  <button id="updateWeightBtn">Update</button>
+  <div class="result" id="weightFromValue">±0 kg</div>
+
+ 
+</div>
+<div class="ad-slot-wrapper" id="adContainerWrapper"></div>
+</div></div>
+
+
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const isMobile = window.innerWidth < 900;
+  const mobileSelect = document.getElementById('mobileCategorySelect');
+  const desktopButtons = document.querySelectorAll('.category-toggle-button');
+
+  if (!isMobile || !mobileSelect) return;
+
+  // Hide desktop buttons
+  document.querySelector('.category-toggle').style.display = 'none';
+  // Show mobile dropdown
+  mobileSelect.parentElement.style.display = 'block';
+
+  // Populate dropdown with all category buttons
+  desktopButtons.forEach(btn => {
+    const option = document.createElement('option');
+    option.value = btn.textContent.trim();
+    option.textContent = btn.textContent.trim();
+    mobileSelect.appendChild(option);
+  });
+
+  // Handle selection
+  mobileSelect.addEventListener('change', (e) => {
+    const selected = e.target.value;
+
+    // Trigger click on the matching button (triggers all existing behavior)
+    desktopButtons.forEach(btn => {
+      if (btn.textContent.trim() === selected) {
+        btn.click();
+      }
+    });
+  });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const openBtn = document.getElementById('openMobileDropdownBtn');
+  const dropdown = document.getElementById('customDropdownContent');
+
+  openBtn.addEventListener('click', () => {
+    dropdown.classList.toggle('show');
+  });
+
+  // Handle category selection
+  dropdown.querySelectorAll('li[data-category]').forEach(item => {
+    item.addEventListener('click', () => {
+      const selected = item.getAttribute('data-category');
+      openBtn.textContent = `Selected: ${selected}`;
+      dropdown.classList.remove('show');
+
+      // Load kategori plant dinamis jika bukan kategori pet
+      if (!['Calculate Bronto', 'Egg Hatch Speed', 'Pet Weight by Age', 'Pet Ability'].includes(selected)) {
+        loadPlantCategory(selected);
+        document.getElementById('mainCalculator').style.display = 'block';
+      } else {
+        // Handle kategori pet
+        document.querySelectorAll('.category-toggle-button').forEach(btn => {
+          if (btn.textContent.trim() === selected) {
+            btn.click();
+          }
+        });
+      }
+    });
+  });
+
+  // Optional: close dropdown if clicking outside
+  document.addEventListener('click', e => {
+    if (!document.getElementById('mobileDropdownWrapper').contains(e.target)) {
+      dropdown.classList.remove('show');
+    }
+  });
+});
+
+// Fungsi untuk load kategori plant dinamis
+function loadPlantCategory(categoryName) {
+  const categoryContentsContainer = document.getElementById('categoryContents');
+  
+  // Hapus semua existing category content
+  categoryContentsContainer.innerHTML = '';
+  
+  // Buat content div baru untuk kategori yang dipilih
+  const contentDiv = document.createElement('div');
+  contentDiv.className = 'category-content active';
+  
+  // Ambil plant list dari kategori
+  const plants = categories[categoryName] || [];
+  
+  plants.forEach(id => {
+    const plantButton = document.createElement('button');
+    plantButton.className = 'fruit-button';
+    plantButton.id = id;
+
+    plantButton.innerHTML = `
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <img src="Images/${id}.webp" alt="${id}" onerror="this.src='images/placeholder.webp'" />
+        <span style="margin-top: 5px; font-size: 14px; color: #333;">${id}</span>
+      </div>
+    `;
+    
+    plantButton.onclick = () => {
+      const plantId = plantButton.id;
+      selectedPlant = plantId;
+
+      if (plantId === 'goldenegg') {
+        toggleModifier('fortune');
+      }
+      
+      const dawnboundBtn = document.getElementById("dawnbound");
+      if (dawnboundBtn) {
+        dawnboundBtn.classList.remove("disabled");
+      }
+
+      document.querySelectorAll('.fruit-button.active').forEach(b => b.classList.remove('active'));
+      const minWeight = plantMinWeights[plantId] ?? 1;
+      document.getElementById('weight').value = minWeight.toFixed(3);
+      document.querySelectorAll(`.fruit-button[id='${plantId}']`).forEach(b => b.classList.add('active'));
+
+      debouncedCalculateValue();
+      updateSelectedModifiersDisplay();
+    };
+    
+    contentDiv.appendChild(plantButton);
+  });
+  
+  categoryContentsContainer.appendChild(contentDiv);
+}
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const openBtn = document.getElementById('openContributorsModal');
+  const closeBtn = document.getElementById('closeContributorsModal');
+  const modal = document.getElementById('contributorsModal');
+  const overlay = document.getElementById('contributorsOverlay');
+
+  openBtn.addEventListener('click', () => {
+    modal.style.display = 'block';
+    overlay.style.display = 'block';
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+    overlay.style.display = 'none';
+  });
+
+  overlay.addEventListener('click', () => {
+    modal.style.display = 'none';
+    overlay.style.display = 'none';
+  });
+});
+</script>
+
+<script src="javascript/secret.js"></script>
+<script>
+	const modifierDescriptions = {
+  rainbow: "50x",
+  gold: "20x",
+  silver: "5x",
+  shocked: "100x",
+  frozen: "10x",
+  wet: "2x",
+  chilled: "2x",
+  choc: "2x",
+  moonlit: "2x",
+  bloodlit: "4x",
+  celestial: "120x",
+  disco: "125x",
+  zombified: "25x",
+  plasma: "5x",
+  voidtouched: "135x",
+  pollinated: "3x",
+  honeyglazed: "5x",
+  dawnbound: "150x",
+  heavenly: "5x",
+  cooked: "10x",
+  burnt: "4x",
+  molten: "25x",
+  meteoric: "125x",
+  windstruck: "2x",
+  verdant: "4x",
+  paradisal: "100x",
+  alienlike: "100x",
+  sundried: "85x",
+  twisted: "5x",
+  galactic: "120x",
+  aurora: "90x",
+  cloudtouched: "5x",
+  drenched: "5x",
+  fried: "8x",
+  sandy: "3x",
+  amber: "10x",
+  clay: "5x",
+  ceramic: "32x",
+  ancientamber: "50x",
+  oldamber: "20x",
+  friendbound: "70x",
+  tempestous: "12x",
+  infected: "75x",
+  tranquil: "20x",
+  chakra: "15x",
+  corruptchakra: "15x",
+  radioactive: "55x",
+  foxfire: "90x",
+  corruptfoxfire: "90x",
+  harmonisedfoxfire: "190x",
+  corrupt: "20x",
+  jackpot: "15x",
+  subzero: "40x",
+  blitzshock: "50x",
+  touchdown: "105x",
+  static: "8x",
+  harmonisedchakra: "35x",
+  sliced: "50x",
+  sauce: "3x",
+  pasta: "3x",
+  meatball: "3x",
+  toxic: "15x",
+  acidic: "15x",
+  spaghetti: "15x",
+  aromatic: "3x",
+  oil: "15x",
+  boil: "15x",
+  junkshock: "45x",
+  bloom: "8x",
+  eclipsed: "20x",
+  fortune: "50x",
+  lightcycle: "50x",
+  cyclonic: "50x",
+  brainrot: "100x",
+  rot: "8x",
+  warped: "75x",
+  gnomed: "15x",
+  beanbound: "100x",
+  gloom: "30x",
+  maelstrom: "100x",
+  cosmic: "240x",
+  stormcharged: "180x",
+  glitched: "85x",
+  glimmering: "2x",
+  corrosive: "40x",
+  abyssal: "240x",
+  flaming: "25x",
+  blazing: "52x",
+  infernal: "180x",
+  luminous: "50x",
+  cracked: "4x",
+  ascendedchakra: "230x",
+  fall: "4x",
+  graceful: "77x",
+  gilded: "15x",
+  severed: "40x",  
+  azure: "75x",
+  astral: "365x",
+  sizzled: "18x",
+  plagued: "102x",
+  wiltproof: "4x",
+  enlightened: "35x",
+  slashbound: "95x",
+  oilboil: "30x",
+  gourmet: "37x",
+  biohazard: "157x",
+  ghostly: "25x",
+  spooky: "8x",
+  vamp: "3x",
+  enchanted: "50x",
+  umbral: "30x",
+  shadowbound: "70x",
+  moonbled: "25x",
+  contagion: "205x",
+  blackout: "95x",
+  blight: "8x",
+  pestilent: "8x",
+  wilted: "10x",
+  withered: "20x",
+  desolate: "50x",
+  necrotic: "8x",
+  batty: "45x",
+  leeched: "70x",
+  glossy: "30x",
+  terran: "75x",
+  stampede: "50x",
+  arid: "6x",
+  volcanic: "25x",
+  nocturnal: "4x",
+  mirage: "25x",
+  lush: "3x",
+  brewed: "7x",
+  monsoon: "50x",
+  wildfast: "5x",
+  twilight: "4x"
+
+};
+    const modifiers = ['rainbow', 'gold','silver', 'shocked', 'frozen', 'wet', 
+	'chilled', 'choc', 'moonlit', 'bloodlit', 'celestial', 'disco', 'zombified',
+	'plasma','voidtouched','pollinated','honeyglazed','dawnbound',
+	'heavenly','cooked','burnt','molten','meteoric','windstruck',
+	'alienlike','sundried','verdant','paradisal','twisted','galactic',
+	'aurora','cloudtouched','drenched','fried','amber','oldamber','ancientamber','sandy','clay',
+	'ceramic','friendbound','infected','tranquil','corrupt','chakra','corruptchakra','harmonisedchakra','foxfire',
+	'corruptfoxfire','harmonisedfoxfire','ascendedchakra','radioactive',
+	'jackpot','subzero','blitzshock','touchdown','static','sliced','sauce','pasta','meatball','spaghetti','acidic',
+	'aromatic','oil','boil','junkshock','rot','bloom','gloom','eclipsed','fortune','lightcycle','brainrot',
+	'warped','gnomed','beanbound','tempestous','cyclonic','maelstrom','glimmering','toxic','cosmic','stormcharged',
+	'glitched','corrosive','abyssal','enchanted','flaming','blazing','infernal','luminous','cracked','fall','graceful','gilded','severed',
+    'azure','astral','sizzled','plagued','wiltproof','enlightened','slashbound','oilboil','biohazard','gourmet',
+	'ghostly','spooky','vamp','umbral','shadowbound','moonbled','contagion','blackout','blight','pestilent',
+	'wilted','withered','desolate','necrotic','batty','leeched','glossy','terran','stampede','arid','volcanic','nocturnal','mirage',
+	'brewed','lush','monsoon','wildfast','twilight'
+];
+	
+const allFruits = [
+'carrot','strawberry','blueberry','tomato','cauliflower', 'watermelon','rafflesia',
+'greenapple','avocado','banana','pineapple','kiwi','bellpepper','pricklypear',
+'loquat','feijoa','pitcherplant',
+ 'orangetulip','corn','daffodil',
+'pumpkin','apple','bamboo','coconut','cactus','dragonfruit',
+ 'mango','grape','mushroom','pepper','cacao','beanstalk','emberlily','sugarapple','burningbud',
+ ,'giantpinecone','elderstrawberry','romanesco', 
+ 'potato','broccoli','cocomango','brusselsprouts','crimsonthorn',
+ 'papaya','radish','ackee','blueraspberry','hornedmelon',
+ 'passionfruit','soulfruit','cursedfruit','raspberry','peach',
+     'chocolatecarrot','redlolipop','candysunflower','candyblossom','easteregg',
+    'cranberry','durian','eggplant','lotus','venusflytrap', 'nightshade','mint','glowshroom','moonmelon',
+	 'starfruit','moonflower','bloodbanana','moonglow','moonblossom','celestiberry','moonmango',
+	  'hive','nectarine','rose','foxglove','purpledahlia','pinklily','lilac','sunflower','lavender','nectarshade',
+	  'manuka','dandelion','lumira','honeysuckle','beebalm','nectarthorn','suncoil','crocus','succulent',
+	  'violetcorn','bendboo','cocovine','dragonpepper','wildcarrot','pear','cantaloupe','parasolflower',
+	  'rosydelight','elephantears',
+	  'peacelily','delphinium','travelersfruit','lilyofthevalley','aloevera','guanabana',
+	  'libertylily','fireworkflower','boneblossom','stonebite','paradisepetal','horneddinoshroom','boneboo',
+	  'fireflyfern','fossilight','horsetail','amberspine','grandvolcania','lingonberry',
+	  'monoblooma','spikedmango','taroflower','softsunshine','serenity','zenflare',
+         'zenrocks','hinomai','mapleapple','dezen','luckybamboo','sakurabush','tranquilbloom',
+		 'enkaku','fruitball','twistedtangle','veinpetal','onion','artichoke','tacofern','sugarglaze','jalapeno',
+		 'crownmelon',
+	 'tallasparagus','grandtomato','rhubarb','springonion','pricklefruit','bittermelon',
+	 'badlandpepper','kingcabbage','butternutsquash',
+	 'mandrake','mangosteen','poseidonplant','flaredaisy','gleamroot','canarymelon','duskpuff',
+	 'goldenegg','amberheart','princessthorn','flaremelon','crownofthorn','callalily','glowpod','willowberry',
+	 'cyclamen','briarrose','sunbulb','lightshoot','glowthorn','spiritflower','wispwing','auroravine',
+	 'pyracontha','urchinplant','untoldbell','aetherfruit','pixiefaern','mangrove',
+	 'turnip','parsley','meyerlemon','kniphofia','goldenpeach','carnivalpumpkin','mapleresin',
+	 'frostspike','auburnpine','autumnshroom','fallberry','speargrass','torchflare','firewell',
+	'sundew','blackbatflower','corpseflower','infernoquince','multitrap','navalwart',
+	'evo1mushroom','evo2mushroom','evo3mushroom','evo4mushroom',
+	'evo1beetroot','evo2beetroot','evo3beetroot','evo4beetroot',
+	 'evo1pumpkin', 'evo2pumpkin','evo3pumpkin', 'evo4pumpkin',
+	 'evo1blueberry' ,'evo2blueberry', 'evo3blueberry' ,'evo4blueberry',
+	 'evo1apple','evo2apple','evo3apple','evo4apple','hazelnut','persimmon','acorn',
+	 'acornsquash','ferntail','pecan','fissureberry',
+	 'bloodredmushroom' ,'jackolantern' ,'ghoulroot' ,'chickenfeed' ,'seervine' ,'poisonapple' ,
+	 'greatpumpkin','banesberry',
+'bloodorange','candycornflower','wispflower','zombiefruit','mummyshand','weepingbranch',
+'glasskiwi','severedspine','wereplant','ghostbush','spidervine','monsterflower',
+'hornedrose','buttercup','orangedelight','bananaorchid','viburnumberry','buddhashand','ghostpepper','baobab','trinityfruit',
+'zebrazinkle','wyrmvine','protea','thornspire','daisy','bambootree','amberfruitshrub','castorbean','javabanana','peacocktail'	 
+];   
+
+const allBasevalue = [
+ 'goldenegg', 'parasolflower', 'boneblossom', 'mapleresin', 'mushroom','multitrap','cocomango', 'wispwing',
+    'amberheart', 'romanesco', 'sunflower', 'bendboo', 'fireworkflower','navalwart','zenrocks', 'mangrove',
+    'boneboo', 'spiritflower','infernoquince','urchinplant','taroflower', 'brusselsprouts', 'auroravine', 'princessthorn', 'kniphofia',
+    'candyblossom', 'honeysuckle', 'aetherfruit', 'ackee', 'cyclamen', 'untoldbell', 'tranquilbloom', 'kingcabbage',
+    'elderstrawberry', 'potato','dragonpepper', 'fossilight', 'lumira', 'venusflytrap', 
+  'candysunflower', 'suncoil', 'hinomai', 'elephantears', 'purpledahlia', 'fireflyfern', 
+  'giantpinecone', 'grandvolcania', 'guanabana', 'burningbud', 'rosydelight', 'spikedmango','poseidonplant','torchflare', 
+  'pinklily', 'aloevera', 'mapleapple', 'emberlily', 'amberspine', 'moonmango', 'redlolipop', 
+  'nectarshade', 'dandelion', 'violetcorn', 'lilyofthevalley', 'sugarapple', 'softsunshine', 
+  'nectarine', 'lilac', 'lingonberry', 'serenity', 'cantaloupe', 'nectarthorn', 'crocus', 
+  'libertylily', 'horsetail', 'succulent', 'wildcarrot', 'paradisepetal', 'zenflare', 'delphinium', 
+  'monoblooma', 'moonglow', 'foxglove', 'pear', 'peacelily', 'moonmelon', 'beebalm', 'lotus', 
+  'cursedfruit', 'starfruit', 'feijoa', 'cacao', 'chocolatecarrot', 'celestiberry', 'moonflower', 
+  'pepper', 'loquat', 'grape', 'soulfruit', 'eggplant', 'pricklypear', 'durian', 'mango', 
+  'bloodbanana', 'bellpepper', 'mint', 'rose', 'dragonfruit', 'bamboo', 'passionfruit', 'nightshade', 
+  'rafflesia', 'pumpkin', 'cactus', 'watermelon', 'kiwi', 'easteregg', 'cranberry', 'pineapple', 
+  'banana', 'daffodil', 'papaya', 'orangetulip', 'glowshroom', 'peach', 'apple', 'avocado', 
+  'raspberry', 'cauliflower', 'corn', 'tomato', 'carrot', 'blueberry', 'strawberry'
+];
+
+   const categories = {
+	  "All": allFruits,
+	  "BaseValue": allBasevalue,
+      "Seed Shop": ['carrot','strawberry','blueberry','orangetulip','tomato','corn',
+	  'daffodil','watermelon','pumpkin','apple','bamboo','coconut','cactus','dragonfruit',
+	  'mango','grape','mushroom','pepper','cacao','beanstalk','emberlily','sugarapple',
+	  'burningbud','giantpinecone','elderstrawberry','romanesco','potato','broccoli','cocomango','brusselsprouts',
+	   'crimsonthorn','trinityfruit'],
+      "Exotic Seed Pack": ['papaya','banana','passionfruit','soulfruit','cursedfruit'], 
+	  "Limited Rewards": ['raspberry','pear','peach','pineapple','radish','ackee','blueraspberry','hornedmelon','mangrove','wyrmvine'],
+      "Easter Event": ['chocolatecarrot','redlolipop','candysunflower','candyblossom','easteregg'],
+      "Event Seed Pack": ['cranberry','durian','eggplant','lotus','venusflytrap'],
+	  "Night Event": ['nightshade','mint','glowshroom','moonmelon','starfruit','moonflower',
+	  'bloodbanana','moonglow','moonblossom','celestiberry','moonmango'],
+	  "Bee Event" : ['hive','nectarine','rose','foxglove','purpledahlia','pinklily','lilac','sunflower',
+	  'lavender','nectarshade','manuka','dandelion','lumira','honeysuckle',
+	  'beebalm','nectarthorn','suncoil','crocus','succulent','violetcorn','bendboo','cocovine','dragonpepper'],
+	  "Summer Event" : ['wildcarrot','pear','cantaloupe','parasolflower','rosydelight','elephantears',
+	  'peacelily','delphinium','travelersfruit','lilyofthevalley','aloevera','guanabana','feijoa','loquat',
+	  'pricklypear','pitcherplant','bellpepper','rafflesia'],
+	  "Prehistoric Event" : ['boneblossom','stonebite','paradisepetal','horneddinoshroom','boneboo',
+	  'fireflyfern','fossilight','horsetail','amberspine','grandvolcania','lingonberry'],
+       "Zen Update" : ['monoblooma','spikedmango','taroflower','softsunshine','serenity','zenflare',
+         'zenrocks','hinomai','mapleapple','dezen','luckybamboo','tranquilbloom',
+		 'enkaku','fruitball','sakurabush'],
+	 "Cooking Update" : ['twistedtangle','veinpetal','onion','artichoke','tacofern','sugarglaze','jalapeno',
+	 'crownmelon','tallasparagus','grandtomato','rhubarb','springonion','pricklefruit','bittermelon',
+	 'badlandpepper','kingcabbage','butternutsquash'],
+	 "Beanstalk Event": ['mandrake','mangosteen','poseidonplant','flaredaisy','gleamroot','canarymelon','duskpuff',
+	 'goldenegg','amberheart','princessthorn','flaremelon','crownofthorn','callalily','glowpod','willowberry',
+	 'cyclamen'],
+	 "Fairy Event": ['sunbulb','lightshoot','glowthorn','briarrose','spiritflower','wispwing','auroravine', 'pyracontha',
+	 'urchinplant','untoldbell','aetherfruit','pixiefaern'],
+	 "Fall Event": ['turnip','parsley','meyerlemon','kniphofia','goldenpeach','carnivalpumpkin','mapleresin',
+	 'frostspike','auburnpine','autumnshroom','fallberry','speargrass','torchflare','firewell'],
+	 "Seed Tiers Event" : ['sundew','blackbatflower','corpseflower','infernoquince','multitrap','navalwart',
+	 'evo1mushroom','evo2mushroom','evo3mushroom','evo4mushroom',
+	'evo1beetroot','evo2beetroot','evo3beetroot','evo4beetroot',
+	 'evo1pumpkin', 'evo2pumpkin','evo3pumpkin', 'evo4pumpkin',
+	 'evo1blueberry' ,'evo2blueberry', 'evo3blueberry' ,'evo4blueberry',
+	  'evo1apple','evo2apple','evo3apple','evo4apple','hazelnut','persimmon','acorn',
+	 'acornsquash','ferntail','pecan','fissureberry'],
+	 "Halloween Event" : ['bloodredmushroom' ,'jackolantern' ,'ghoulroot' ,'chickenfeed' ,'seervine' ,'poisonapple' ,
+	 'greatpumpkin','banesberry','bloodorange','candycornflower','wispflower','zombiefruit','mummyshand','weepingbranch',
+	 'glasskiwi','severedspine','wereplant','ghostbush','spidervine','monsterflower'],
+	  "Safari Event" : ['hornedrose','buttercup','orangedelight','bananaorchid','viburnumberry','buddhashand','ghostpepper','baobab',
+	 'zebrazinkle','protea','thornspire'	,'daisy','bambootree','amberfruitshrub','castorbean','javabanana','peacocktail'],
+	};
+
+   const modifierContainer = document.getElementById('modifiers');
+   
+modifiers.forEach(id => {
+  const button = document.createElement('button');
+  button.id = id;
+  button.className = 'modifier-button';
+  const name = id.charAt(0).toUpperCase() + id.slice(1);
+  const multiplier = modifierDescriptions[id] || '';
+  button.textContent = `${name} (${multiplier})`;
+  button.onclick = function () { toggleModifier(id); };
+  button.title = modifierDescriptions[id] || id;
+  modifierContainer.appendChild(button);
+});
+
+document.getElementById('mutationSearch').addEventListener('input', function () {
+  const query = this.value.toLowerCase();
+  const allMutationButtons = document.querySelectorAll('#modifiers .modifier-button');
+
+  allMutationButtons.forEach(btn => {
+    const name = btn.textContent.toLowerCase();
+    btn.style.display = name.includes(query) ? 'inline-block' : 'none';
+  });
+});
+function activateMaxMutations() {
+  const excluded = ['gold','silver', 'wet', 'chilled', 'drenched', 'burnt', 'verdant','amber','oldamber',
+                             'clay','sundried','chakra','foxfire','pasta','meatball','drenched',
+							 'sauce','fried','burnt','cooked','beanbound','bloom','rot','tempestous','cyclonic',
+							 'shocked','static','toxic','acidic','aurora','celestial','corruptfoxfire',
+							 'eclipsed','voidtouched','harmonisedfoxfire','harmonisedchakra',
+							 'flaming','blazing','molten','meteoric','spaghetti','aromatic','sizzled',
+							 'oil','boil','plagued','radioactive','severed','sliced','cosmic','galactic',
+							 'biohazard','corrosive','wilted','withered',
+							 'blight','pestilent'];
+  const adminMutations = [
+    "plasma", "voidtouched", "heavenly", "molten", "meteoric",
+    "alienlike", "galactic", "fried" , "infected","radioactive",
+	"jackpot" , "subzero" ,"blitzshock" , "touchdown","oil","boil",
+	"junkshock","lightcycle","glitched","sliced","beanbound",
+	"enchanted","blackout","batty"
+  ];
+
+  modifiers.forEach(id => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+
+    const isAdmin = adminMutations.includes(id);
+    if (
+      !excluded.includes(id) &&
+      (!adminHidden || !isAdmin)  
+    ) {
+      if (!btn.classList.contains("disabled")) {
+        btn.classList.add("active", id); 
+      }
+    }
+  });
+
+ modifiers.forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn.classList.contains("active")) {
+      // Disable all conflicting buttons for the active mutation
+      if (conflictGroups[id]) {
+        conflictGroups[id].forEach(conflictId => {
+          const conflictBtn = document.getElementById(conflictId);
+          if (conflictBtn) {
+            conflictBtn.classList.add("disabled");
+            conflictBtn.disabled = true; // Disable button
+          }
+        });
+      }
+    }
+  });
+ 
+  const frozenBtn = document.getElementById("frozen");
+  if (frozenBtn) {
+    frozenBtn.classList.add("active", "frozen");
+    frozenBtn.classList.remove("disabled");
+  }
+
+  ["wet", "chilled"].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.classList.remove("active");
+      btn.classList.add("disabled");
+    }
+  });
+
+  debouncedCalculateValue();
+  updateSelectedModifiersDisplay();
+}
+const conflictGroups = {
+  burnt: ["cooked","ceramic"],
+  cooked: ["burnt","ceramic"],
+  fried: ["cooked","ceramic"],
+  gold: ["rainbow","silver"],
+  rainbow: ["gold","silver"],
+  silver: ["gold","rainbow"],
+  amber: ["ancientamber","oldamber"],
+  ancientamber: ["amber","oldamber"],
+  oldamber: ["amber","ancientamber"],
+  clay: ["ceramic", "sandy"],
+  ceramic: ["clay","fried","burnt","cooked"],
+  sandy: ["clay","wet","drenched"],
+  paradisal: ["sundried","verdant" ],
+  sundried: ["paradisal" , "verdant" ],
+  verdant: ["sundried" , "paradisal" ],
+  twisted: ["windstruck" , "tempestous","cylonic" ],
+  windstruck: ["tempestous" , "twisted","cyclonic" ],
+  tempestous: ["windstruck" , "twisted" ,"cyclonic","maelstrom"],
+  cylonic: ["twisted","windstruck","tempestous","maelstrom"],
+  maelstrom: ["tempestous","cyclonic"],
+  chakra: ["harmonisedchakra","corruptchakra"],
+  corruptchakra: ["harmonisedchakra","chakra"],
+  harmonisedchakra: ["chakra","corruptchakra"],
+  foxfire: ["harmonisedfoxfire","corruptfoxfire"],
+  corruptfoxfire: ["harmonisedfoxfire","foxfire"],
+  harmonisedfoxfire: ["foxfire","corruptfoxfire"],
+  ascendedchakra: ["foxfire","harmonisedfoxfire","harmonisedchakra","corruptchakra"],
+  sauce: ["spaghetti"],
+  meatball: ["spaghetti","gourmet"],
+  pasta: ["spaghetti"],
+  spaghetti: ["pasta","meatball","sauce"],
+  gloom: ["rot","bloom"],
+  bloom: ["rot","gloom"],
+  rot: ["gloom","bloom"],
+  acidic: ["wet","drenched"],
+  cosmic: ["aurora","celestial","astral"],
+  astral: ["cosmic"],
+  aurora: ["celestial","cosmic"],
+  celestial: ["aurora","cosmic"],
+  stormcharged: ["shocked","tempestous","static"],
+  shocked: ["stormcharged"],
+  static: ["stormcharged"],
+  corrosive: ["toxic","acidic","biohazard"],
+  toxic: ["corrosive","acidic"],
+  acidic: ["corrosive","toxic"],
+  abyssal: ["eclipsed","voidtouched"],
+  voidtouched: ["eclipsed","abyssal"],
+  eclipsed: ["voidtouched","abyssal"],
+  flaming: ["blazing"],
+  blazing: ["flaming","infernal","molten"],
+  infernal: ["blazing","molten","meteoric"],
+  oilboil:["oil","boil"],
+  oil:["boil","oilboil"],
+  boil:["oil","oilboil"],
+  severed:["slashbound","sliced"],
+  sliced:["slashbound","severed"],
+  slashbound:["severed","sliced"],
+  biohazard:["plagued","radioactive","corrosive"],
+  plagued:["biohazard","radioactive"],
+  radioactive:["biohazard","plagued"],
+  umbral: ["blight","pestilent"],
+  blight: ["pestilent","umbral"],
+  pestilent: ["umbral","blight"],
+  wilted: ["withered","desolate"],
+  withered: ["desolate","wilted"],
+  desolate: ["withered","wilted"],
+  contagion: ["biohazard","corrosive"]
+  
+};
+
+function toggleModifier(id) {
+
+
+
+  const btn = document.getElementById(id);
+  if (btn.classList.contains("disabled")) return;
+
+  const isActive = btn.classList.contains("active");
+  
+  
+  
+ if (!isActive && conflictGroups[id]) {
+    conflictGroups[id].forEach(conflictId => {
+      const conflictBtn = document.getElementById(conflictId);
+      if (conflictBtn && !conflictBtn.classList.contains("disabled")) {
+        conflictBtn.classList.add("disabled");
+        conflictBtn.disabled = true; // Disable button
+      }
+    });
+  } else if (isActive) {
+    // Re-enable conflicting buttons if this mutation is being deactivated
+    conflictGroups[id]?.forEach(conflictId => {
+      const conflictBtn = document.getElementById(conflictId);
+      if (conflictBtn) {
+        conflictBtn.classList.remove("disabled");
+        conflictBtn.disabled = false; // Re-enable button
+      }
+    });
+  }
+  
+   if (!isActive) {
+    btn.classList.add("active", id); // Activate clicked mutation
+  } else {
+    btn.classList.remove("active", id); // Deactivate clicked mutation
+  }
+
+
+  const isPastaActive = document.getElementById("pasta").classList.contains("active");
+  const isSauceActive = document.getElementById("sauce").classList.contains("active");
+  const isMeatballActive = document.getElementById("meatball").classList.contains("active");
+
+  // If two are selected and the third is clicked, deselect all and activate spaghetti
+  if (
+    (isPastaActive && isSauceActive && !isMeatballActive && id === "meatball") ||
+    (isSauceActive && isMeatballActive && !isPastaActive && id === "pasta") ||
+    (isMeatballActive && isPastaActive && !isSauceActive && id === "sauce")
+  ) {
+  
+    ["pasta", "sauce", "meatball"].forEach(mod => {
+      document.getElementById(mod).classList.remove("active");
+    });
+ 
+    document.getElementById("spaghetti").classList.add("active");
+    return;
+  }
+  
+  
+  const wetGroup = ["wet", "chilled", "drenched", "frozen"];
+  const isWetGroup = wetGroup.includes(id);
+
+  // Enforce exclusivity within the wetGroup
+  if (isWetGroup) {
+    wetGroup.forEach(mid => {
+      const otherBtn = document.getElementById(mid);
+      if (mid !== id) {
+        otherBtn.classList.remove("active", mid);
+      }
+    });
+  }
+
+  // Toggle clicked modifier
+  if (!isActive) {
+    btn.classList.add("active", id);
+  } else {
+    btn.classList.remove("active", id);
+  }
+
+  // After toggling, check whatÃ¢â‚¬â„¢s active
+  const frozenActive = document.getElementById("frozen").classList.contains("active");
+
+  if (frozenActive) {
+    ["wet", "chilled", "drenched"].forEach(mid => {
+      document.getElementById(mid).classList.remove("active", mid);
+      document.getElementById(mid).classList.add("disabled");
+    });
+  } else {
+    ["wet", "chilled", "drenched"].forEach(mid => {
+      document.getElementById(mid).classList.remove("disabled");
+    });
+  }
+
+  // Handle conflict groups
+  if (!isActive && conflictGroups[id]) {
+    conflictGroups[id].forEach(conflictId => {
+      const conflictBtn = document.getElementById(conflictId);
+      if (conflictBtn?.classList.contains("active")) {
+        conflictBtn.classList.remove("active", conflictId);
+      }
+    });
+  }
+
+  // Special paradisal/verdant/sundried logic
+  const isParadisal = document.getElementById("paradisal")?.classList.contains("active");
+  const isVerdant = document.getElementById("verdant")?.classList.contains("active");
+  const isSundried = document.getElementById("sundried")?.classList.contains("active");
+
+  if (!isActive) {
+    if (id === "sundried" && isParadisal && isVerdant) {
+      document.getElementById("verdant").classList.remove("active", "verdant");
+    } else if (id === "verdant" && isParadisal && isSundried) {
+      document.getElementById("sundried").classList.remove("active", "sundried");
+    } else if (id === "paradisal" && isVerdant && isSundried) {
+      document.getElementById("sundried").classList.remove("active", "sundried");
+    }
+  }
+
+  const mutationSearch = document.getElementById('mutationSearch');
+  if (mutationSearch) {
+   mutationSearch.value = '';
+
+document.querySelectorAll('#modifiers .modifier-button').forEach(btn => {
+  const isAdmin = adminMutations.includes(btn.id);
+  btn.style.display = (adminHidden && isAdmin) ? 'none' : 'inline-block';
+});
+  }
+
+  debouncedCalculateValue();
+  updateSelectedModifiersDisplay();
+}
+
+const adminMutations = [
+  "plasma", "voidtouched", "heavenly", "molten", "meteoric",
+  "alienlike", "galactic", "fried" , "infected","radioactive",
+  "jackpot" , "subzero" ,"blitzshock" , "touchdown","sliced",
+  "beanbound","lightcycle","enchanted"
+  
+];
+
+let adminHidden = false;
+
+document.getElementById("toggleAdminMutationsBtn").addEventListener("click", () => {
+  adminHidden = !adminHidden;
+
+  adminMutations.forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      if (adminHidden) {
+        btn.classList.remove("active", id); // Ã°Å¸â€Â¥ deactivate if hidden
+        btn.style.display = "none";
+      } else {
+        btn.style.display = "inline-block";
+      }
+    }
+  });
+
+  const label = adminHidden ? "Show Admin Mutations" : "Hide Admin Mutations";
+  document.getElementById("toggleAdminMutationsBtn").textContent = label;
+
+
+  debouncedCalculateValue();
+  updateSelectedModifiersDisplay();
+});
+const categoryButtonsContainer = document.getElementById('categoryButtons');
+const categoryContentsContainer = document.getElementById('categoryContents');
+
+const calculateBrontoButton = document.createElement('button');
+calculateBrontoButton.className = 'category-toggle-button';
+calculateBrontoButton.textContent = 'Calculate Bronto';
+
+const brontoContent = document.createElement('div');
+brontoContent.className = 'category-content';
+brontoContent.innerHTML = `
+  <div style="margin-top: 10px;">
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 400px;">
+      <div>
+        <label style="font-size: 18px; font-weight: bold;">Giant Incubator - Bronto Size Bonus</label>
+        <p style="color: #ccc; font-size: 14px;">Pets hatched from eggs have a 5.2% - 30% increase in base size and weight</p>
+      </div>
+      
+      <div>
+        <label for="brontoBaseSize" style="font-size: 16px;">Base Size (kg):</label><br>
+        <input id="brontoBaseSize" type="number" min="0" step="0.01" placeholder="Enter base size" style="width: 100%; padding: 8px; margin-top: 5px; font-size: 16px;" oninput="calculateBrontoBonus()" />
+      </div>
+
+      <div>
+        <label style="font-size: 16px; margin-bottom: 10px; display: block;">Bonus Multiplier:</label>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="bronto-bonus-btn" onclick="selectBrontoBonus(0.10)">10%</button>
+          <button class="bronto-bonus-btn" onclick="selectBrontoBonus(0.15)">15%</button>
+          <button class="bronto-bonus-btn" onclick="selectBrontoBonus(0.20)">20%</button>
+          <button class="bronto-bonus-btn" onclick="selectBrontoBonus(0.25)">25%</button>
+          <button class="bronto-bonus-btn" onclick="selectBrontoBonus(0.30)" style="background-color: #ffd700; color: #000; font-weight: bold;">30%</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; padding: 20px; background: #ffffff; border-radius: 12px; border: 2px solid #e0e0e0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+        <div style="font-size: 16px; color: #333; margin-bottom: 15px;">
+          <strong>Base Size:</strong> <span id="brontoDisplayBase">0</span> kg
+        </div>
+        <div style="font-size: 16px; color: #333; margin-bottom: 15px;">
+          <strong>Bonus:</strong> <span id="brontoDisplayBonus">0</span>% = <span id="brontoDisplayBonusAmount">+0</span> kg
+        </div>
+        <div style="font-size: 20px; color: #4a90e2; font-weight: bold; padding-top: 10px; border-top: 2px solid #f0f0f0;">
+          <strong>Final Size:</strong> <span id="brontoFinalSize">0</span> kg
+        </div>
+      </div>
+    </div>
+  </div>
+`;
+
+calculateBrontoButton.onclick = () => {
+  document.querySelectorAll('.category-toggle-button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.category-content').forEach(div => {
+    div.classList.remove('active');
+    div.style.display = 'none';
+  });
+
+  calculateBrontoButton.classList.add('active');
+  brontoContent.classList.add('active');
+  brontoContent.style.display = 'block';
+  
+  document.getElementById('mainCalculator').style.display = 'none';
+};
+
+// Append Calculate Bronto button and content
+categoryButtonsContainer.appendChild(calculateBrontoButton);
+categoryContentsContainer.appendChild(brontoContent);
+
+// Initialize Calculate Bronto as active by default
+calculateBrontoButton.click();
+
+// Force hide all category-content on startup
+setTimeout(() => {
+  document.querySelectorAll('.category-content').forEach(div => {
+    if (!div.classList.contains('active')) {
+      div.style.display = 'none !important';
+    }
+  });
+}, 100);
+
+let selectedBrontoBonus = 0.30;
+
+function selectBrontoBonus(bonus) {
+  selectedBrontoBonus = bonus;
+  calculateBrontoBonus();
+  
+  // Visual feedback
+  document.querySelectorAll('.bronto-bonus-btn').forEach(btn => {
+    btn.style.opacity = '0.5';
+  });
+  event.target.style.opacity = '1';
+}
+
+function calculateBrontoBonus() {
+  const baseInput = document.getElementById('brontoBaseSize').value;
+  
+  if (!baseInput || isNaN(baseInput)) {
+    document.getElementById('brontoDisplayBase').textContent = '0';
+    document.getElementById('brontoDisplayBonus').textContent = '0';
+    document.getElementById('brontoDisplayBonusAmount').textContent = '+0';
+    document.getElementById('brontoFinalSize').textContent = '0';
+    return;
+  }
+  
+  const base = parseFloat(baseInput);
+  const bonus = selectedBrontoBonus;
+  const bonusAmount = base * bonus;
+  const finalSize = base + bonusAmount;
+  
+  document.getElementById('brontoDisplayBase').textContent = base.toFixed(2);
+  document.getElementById('brontoDisplayBonus').textContent = (bonus * 100).toFixed(1);
+  document.getElementById('brontoDisplayBonusAmount').textContent = '+' + bonusAmount.toFixed(2);
+  document.getElementById('brontoFinalSize').textContent = finalSize.toFixed(2);
+}
+
+const eggHatchButton = document.createElement('button');
+eggHatchButton.className = 'category-toggle-button';
+eggHatchButton.textContent = 'Egg Hatch Speed';
+
+const eggHatchContent = document.createElement('div');
+eggHatchContent.className = 'category-content';
+eggHatchContent.innerHTML = `
+  <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 16px;">
+
+    <!-- TOP INPUTS ROW -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+      <!-- Egg Hatch Time -->
+      <div>
+        <label>Egg Hatch Time:</label><br/>
+        <input id="eggHatchHours" type="number" min="0" placeholder="Hours" style="width: 80px;" /> h
+        <input id="eggHatchMinutes" type="number" min="0" max="59" placeholder="Minutes" style="width: 80px;" /> min
+      </div>
+
+      <!-- Total Hatch Bonus -->
+      <div>
+        <label for="hatchSpeedBonus">Total Hatch Speed Bonus (%):</label><br/>
+        <input id="hatchSpeedBonus" type="number" min="0" max="1000" step="0.01" value="0" style="width: 100px;" />
+      </div>
+
+      <!-- Kiwi Count -->
+      <div>
+        <label>Number of Kiwis:</label><br/>
+        <input id="kiwiCount" type="number" min="0" max="8" value="0" oninput="generateKiwiInputs()" style="width: 60px;" />
+      </div>
+
+      <!-- Eagle Count -->
+      <div>
+        <label>Number of Eagles:</label><br/>
+        <input id="eagleCount" type="number" min="0" max="10" value="0" oninput="generateEagleInputs()" style="width: 60px;" />
+      </div>
+    </div>
+
+    <!-- STATS GRID ROW -->
+    <div id="hatchStatsGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <!-- Left = Kiwi Stats -->
+      <div id="kiwiFirstRow" style="display: flex; flex-direction: column; gap: 8px;"></div>
+
+      <!-- Right = Eagle Stats -->
+      <div id="eagleFirstRow" style="display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+
+    <!-- Controls -->
+    <button onclick="calculateEggHatch()" style="margin-top: 10px;">Calculate Hatch Time</button>
+    <button onclick="resetEggHatchForm()" style="margin-top: 5px;">Reset</button>
+    <div id="eggHatchResult" style="margin-top: 10px; color: #bdfc9a; font-size: 16px;"></div>
+  </div>
+`;
+
+const petWeightButton = document.createElement('button');
+petWeightButton.className = 'category-toggle-button';
+petWeightButton.textContent = 'Pet Weight by Age';
+
+const petWeightContent = document.createElement('div');
+petWeightContent.className = 'category-content';
+petWeightContent.innerHTML = `
+  <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; min-height: 450px;">
+    <!-- Left panel: Inputs -->
+    <div style="display: flex; flex-direction: column; gap: 10px; min-width: 200px; flex: 1;">
+      <label>Current Weight (kg):</label>
+      <input id="petWeightCurrent" type="number" min="0" step="0.01" value="1.00" style="width: 70%; padding: 6px 8px; font-size: 14px;" />
+
+      <label>Pet Age (1–125):</label>
+      <input id="petWeightAge" type="number" min="1" max="125" value="1" style="width: 70%; padding: 6px 8px; font-size: 14px;" />
+
+     <div style="display:flex; flex-direction:column; gap:6px; font-size:13px;">
+        <label>Elephant bonus (kg):</label>
+        <input id="elephantBonus" type="number" min="0" step="0.1" value="0" style="width: 70%; padding: 6px 8px; font-size: 14px;" />
+        <div style="font-size: 12px; color: #666; margin-top: 2px;">Enter bonus amount or 0 for none</div>
+      </div>
+
+      <button onclick="calculatePetWeights()" style="width: 70%; padding: 6px 8px; font-size: 14px; border-radius: 6px; background-color: #2e2e2e; color: #e0e0e0; border: 1px solid #444;">
+        Calculate
+      </button>
+	  <div id="age1Tier" style="margin-top:6px;font-size:14px;color:#ccc;">
+  Weight class: <span id="age1TierText" style="font-weight:600;">Ã¢â‚¬â€</span>
+</div>
+    </div>
+
+    <!-- Right panel: Age List -->
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div id="petWeightResults" style="font-size: 15px; color: #333; font-weight: 600; margin-bottom: 4px;"></div>
+      <div id="ageListDisplay" style="max-height: 380px; overflow-y: auto; background: white; padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; color: #333; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6;">
+        <!-- Age list will be filled here -->
+      </div>
+    </div>
+  </div>
+`;
+
+document.addEventListener("DOMContentLoaded", () => {
+  const toggleBtn = document.getElementById("toggleAgeListBtn");
+  const ageBox = document.getElementById("ageListDisplay");
+  toggleBtn?.addEventListener("click", () => {
+    if (ageBox.style.display === "none" || ageBox.textContent.trim() === "") {
+      calculatePetWeights();
+    } else {
+      ageBox.style.display = "none";
+      toggleBtn.textContent = "Show Age 1–125";
+    }
+  });
+});
+
+petWeightButton.onclick = () => {
+  document.querySelectorAll('.category-toggle-button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.category-content').forEach(div => {
+    div.classList.remove('active');
+    div.style.display = 'none';
+  });
+
+  petWeightButton.classList.add('active');
+  petWeightContent.classList.add('active');
+  petWeightContent.style.display = 'block';
+
+  document.getElementById('mainCalculator').style.display = 'none';
+};
+
+// Setup kategori plant untuk mobile dropdown saja (tidak ditampilkan di category buttons)
+document.getElementById('plantSearch').addEventListener('input', function () {
+  const query = this.value.toLowerCase();
+  const allButtons = document.querySelectorAll('.fruit-button');
+
+  allButtons.forEach(btn => {
+    const plantName = btn.id.toLowerCase();
+    btn.style.display = plantName.includes(query) ? 'flex' : 'none';
+  });
+});
+
+window.onload = () => {
+  const firstCategory = document.querySelector('.category-toggle-button');
+  if (firstCategory) {
+    // Click Pet Ability button sebagai default
+    firstCategory.click();
+  }
+};
+
+eggHatchButton.onclick = () => {
+  document.querySelectorAll('.category-toggle-button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.category-content').forEach(div => {
+    div.classList.remove('active');
+    div.style.display = 'none';
+  });
+
+  eggHatchButton.classList.add('active');
+  eggHatchContent.classList.add('active');
+  eggHatchContent.style.display = 'block';
+
+  document.getElementById('mainCalculator').style.display = 'none';
+};
+categoryButtonsContainer.appendChild(eggHatchButton);
+categoryContentsContainer.appendChild(eggHatchContent);
+categoryButtonsContainer.appendChild(petWeightButton);
+categoryContentsContainer.appendChild(petWeightContent);
+
+</script>
+<script src="javascript/pets.js" defer ></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const isMobile = window.innerWidth < 900;
+  const categoryButtonsContainer = document.getElementById('categoryButtons');
+  const categoryContentsContainer = document.getElementById('categoryContents');
+
+  // Create the Pet Ability Button
+  const petAbilityButton = document.createElement('button');
+  petAbilityButton.className = 'category-toggle-button';
+  petAbilityButton.textContent = 'Pet Ability';
+
+  // Create the Content Area
+const petAbilityContent = document.createElement('div');
+petAbilityContent.className = 'category-content';
+petAbilityContent.innerHTML = `
+  <div class="pet-ability-layout">
+    <div class="pet-ability-left">
+      <input type="text" id="petSearch" placeholder="Search for a pet..." />
+      <div id="petAbilityButtons"></div>
+    </div>
+    <div class="pet-ability-right">
+      <div id="petAbilityOutput"></div>
+    </div>
+  </div>
+`;
+
+
+  // Append to DOM
+  categoryButtonsContainer.appendChild(petAbilityButton);
+  categoryContentsContainer.appendChild(petAbilityContent);
+
+  // Category switch logic
+  petAbilityButton.onclick = () => {
+    document.querySelectorAll('.category-toggle-button').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.category-content').forEach(div => {
+      div.classList.remove('active');
+      div.style.display = 'none';
+    });
+    petAbilityButton.classList.add('active');
+    petAbilityContent.classList.add('active');
+    petAbilityContent.style.display = 'block';
+    document.getElementById('mainCalculator').style.display = 'none';
+  };
+
+
+
+  // Pet Button Logic
+  const petNames = ['lobster', 'kiwi','bloodkiwi','mimic','capybara','sloth','dilo','rainbowdilo','peacock','cat','orangetabby','mooncat',
+  'seaturtle','frog','echofrog','brontosaurus','queenbee','starfish','spinosaurus','rainbowspinosaurus','kitsune','ckitsune','rainbowckitsune',
+  'frenchfryferret','goldengoose','koi','seal','wasp','owl','nightowl','bloodowl','cookedowl','butterfly','trex','mole','pancakemole','turtle',
+  'triceratops','golem','dragonfly','chickenzombie','raptor','redfox','meerkat','fennecfox','kappa','bunny','bagelbunny','packbee','bearbee',
+  'tarantulahawk','spriggan','discobee','baldeagle','rooster','ostrich','gorillachef','raccoon','hotdog','rainbowhotdog','greenbean','ankylosaurus','rainbowankylosaurus',
+  'lemonlion','applegazelle','peachwasp','iguanodon','rainbowiguanodon','squirrel','dog','goldenlab','shibainu','parasaurolophus','rainbowparasaurolophus',
+  'snail','tanuki', 'orangutan','pachycephalo','rainbowpachycephalo','flamingo','bee','honeybee','petalbee','toucan','moth','crab','cockatrice','imp','pixie','pterodactyl',
+  'hamster','griffin','rainbowgriffin','giantant','raiju','phoenix','rainbowphoenix','tanchozuru','wisp','glimmeringsprite','seedling','sandsnake',
+  'drake','otter','luminoussprite','polarbear','robin','giantrobin','greymouse','brownmouse','mochimouse','marmot','sugarglider','barnowl','giantbarnowl',
+  'chipmunk','redsquirrel','spacesquirrel','swan','giantswan','grizzlybear','scarletmacaw','shroomie','gnome','ladybug','football',
+  'panda','jackalope','badger','giantbadger','silvermonkey','dairycow','prayingmantis','woodpecker','salmon','mallard','redpanda','stegosaurus',
+  'hedgehog','bloodhedgehog','cardinal','hummingbird','treefrog','iguana','chimpanzee','tiger','silverdragonfly','giantsilverdragonfly',
+ 'firefly','giantfirefly','mizuchi','rainbowmizuchi','hyrax','fortunesquirrel','chubbychipmunk','idolchipmunk','farmerchipmunk','axolotl',
+ 'chinchilla','rainbowchinchilla','bat','ghostlybat','bonedog','ghostlybonedog','pumpkinrat','ghostbear','wolf','blackcat','ghostlyblackcat',
+ 'reaper','spider','ghostlyspider','headlesshorseman','ghostlyheadlesshorseman','darkspriggan','ghostlydarkspriggan','goat','crow','goblin','hexserpent',
+ 'scarab','ghostlyscarab','mummy','ghostlymummy','lich','tombmarmot','ghostlytombmarmot','woody','glasscat','glassdog','oxpecker','rainbowoxpecker','zebra','rainbowzebra','giraffe','rainbowgiraffe',
+ 'rhino','rainbowrhino','elephant','rainbowelephant','hydra','rainbowhydra','specter','mantisshrimp','giantmantisshrimp',
+ 'stagbeetle','rainbowstagbeetle','armadillo','giantarmadillo','gecko','hyena','capebuffalo','crocodile','lion','hippo'];
+  const buttonContainer = petAbilityContent.querySelector('#petAbilityButtons');
+
+ petNames.forEach(name => {
+  const btn = document.createElement('button');
+  btn.className = 'ability-button';
+  btn.setAttribute('data-pet-name', name);
+  btn.innerHTML = `
+    <div style="display: flex; flex-direction: column; align-items: center;">
+      <img src="images/pets/${name}.webp" style="width: 48px; height: 48px;" />
+      <span style="font-size: 12px; color: #eee;">${name}</span>
+    </div>
+  `;
+btn.onclick = function () {
+  if (typeof window.showPetAbility === "function") {
+    window.showPetAbility(name);
+  } else {
+    console.error("showPetAbility is not defined");
+  }
+
+  // Remove glow from all buttons
+  document.querySelectorAll('.ability-button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Auto-scroll to the generated inputs on mobile
+  if (window.innerWidth < 900) {
+    setTimeout(() => {
+      const inputFields = document.querySelector("#petAbilityOutput input");
+      if (inputFields) {
+        inputFields.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 200); // small delay so inputs have time to render
+  }
+};
+  buttonContainer.appendChild(btn);
+});
+
+const firstPetButton = buttonContainer.querySelector('.ability-button');
+if (firstPetButton) {
+  firstPetButton.click();
+}
+  // Search filter
+  setTimeout(() => {
+    const petSearchInput = document.getElementById('petSearch');
+    console.log('Pet search element found:', petSearchInput);
+    if (petSearchInput) {
+      petSearchInput.addEventListener('input', function () {
+        const query = this.value.toLowerCase();
+        const buttons = buttonContainer.querySelectorAll('.ability-button');
+        console.log('Pet search triggered:', query, 'Found buttons:', buttons.length);
+        buttons.forEach(button => {
+          const petName = button.getAttribute('data-pet-name');
+          if (petName) {
+            const petNameLower = petName.toLowerCase();
+            const matches = petNameLower.startsWith(query);
+            if (matches) {
+              button.classList.remove('hidden');
+            } else {
+              button.classList.add('hidden');
+            }
+          }
+        });
+      });
+    }
+  }, 500);
+
+  // Mobile Dropdown Support
+  if (isMobile) {
+    const mobileSelect = document.getElementById('mobileCategorySelect');
+    const categoryToggle = document.querySelector('.category-toggle');
+
+    if (mobileSelect && categoryToggle) {
+      categoryToggle.style.display = 'none';
+      mobileSelect.parentElement.style.display = 'block';
+
+      // Rebuild dropdown options
+      mobileSelect.innerHTML = '';
+      document.querySelectorAll('.category-toggle-button').forEach(btn => {
+        const option = document.createElement('option');
+        option.value = btn.textContent.trim();
+        option.textContent = btn.textContent.trim();
+        mobileSelect.appendChild(option);
+      });
+
+      mobileSelect.addEventListener('change', (e) => {
+        const selected = e.target.value;
+        document.querySelectorAll('.category-toggle-button').forEach(btn => {
+          if (btn.textContent.trim() === selected) btn.click();
+        });
+      });
+    }
+  }
+});
+</script>
+
+
+
+
+
+
+
+<div id="mutationModalOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0,0,0,0.7); z-index: 9998;"></div>
+
+<!-- Modal Window -->
+<div id="mutationModal" style="
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1e1e1e;
+  color: #e0e0e0;
+  padding: 20px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 9999;
+  width: 90%;
+  max-width: 700px;
+">
+  <div style="text-align: right;">
+    <button id="closeMutationModal" style="background: transparent; color: #ccc; font-size: 20px; border: none; cursor: pointer;">Ã¢Å“â€“</button>
+  </div>
+  <h2 style="margin-top: 0;">Mutations and multipliers - List by @neyzu</h2>
+  <ul style="padding-left: 20px;">
+    <li>Ã°Å¸â€Ëœ <b>Silver</b> – Obtained when a fruit grows ,or fertilizer, x5 </li>
+    <li>Ã°Å¸Å’Å¸ <b>Gold</b> – Obtained when a fruit grows or with a dragonfly,or fertilizer, x20 </li>
+    <li>Ã°Å¸Å’Ë† <b>Rainbow</b> – Obtained when a fruit grows or with a butterfly,or fertilizer, x50</li>
+    <li>🌧 <b>Wet</b> – Obtained during rain weather,with spray, or with pets, x2 </li>
+    <li>Ã¢Ââ€žÃ¯Â¸Â <b>Chilled</b> – Obtained during the snow weather or with sprays, 2x </li>
+    <li>Ã°Å¸Â§Å  <b>Frozen</b> – Wet & chilled creates Ã¢â‚¬ËœFrozenÃ¢â‚¬â„¢, x10</li>
+    <li>Ã°Å¸ÂÂ« <b>Choc</b> – From sprinklers, spray or admin weather, x2</li>
+	<li>Ã¢Å¡Â¡<b>Shocked</b> - From thunder weather or jandel event, 100x</li>
+    <li>Ã°Å¸Å’â„¢ <b>Moonlit</b> – From Night event, 2x</li>
+    <li>Ã°Å¸Â©Â¸ <b>Bloodlit</b> – Blood Moon event, 4x</li>
+	<li>Ã°Å¸Â¥Â³ <b>Disco</b> - Disco admin event,discobee,spray, 125x</li>
+    <li>Ã¢Ëœâ€žÃ¯Â¸Â <b>Celestial</b> – Meteor Shower event, 120x</li>
+    <li>Ã°Å¸Â§Å¸ <b>Zombified</b> – Chicken Zombie passive, 25x</li>
+    <li>Ã¢Å¡Â¡ <b>Plasma</b> – Admin Lazer Event, 5x</li>
+    <li>Ã°Å¸Å’Å’ <b>Void Touched</b> – Admin Blackhole event,Space squirrel pet ability, 135x</li>
+    <li>Ã°Å¸Ââ€” <b>Burnt</b> – From cooked owl pet or spray, 4x</li>
+    <li>Ã°Å¸â€Â¥ <b>Molten</b> – Admin Volcano event, 25x</li>
+    <li>Ã°Å¸Å’Â  <b>Meteoric</b> – Meteor Strike event, 125x</li>
+    <li>Ã°Å¸â€˜Â¼ <b>Heavenly</b> – Jandel admin event, 5x</li>
+    <li>Ã°Å¸ÂÅ“Ã¯Â¸Â <b>Sandy</b> – Sandstorm weather, 3x</li>
+    <li>Ã°Å¸Â§Â± <b>Clay</b> – Mix wet and sandy, 5x</li>
+    <li>Ã°Å¸ÂÂº <b>Ceramic</b> – Mix clay and burnt/sundried, 32x</li>
+    <li>Ã¢Ëœâ‚¬Ã¯Â¸Â <b>Dawnbound</b> – Sun god event,holding 4 sunflowers,Ascended Mutation pets, 150x</li>
+    <li>Ã°Å¸Å’Â¬Ã¯Â¸Â <b>Windstruck</b> – Gale/windy events or pterodactyl,spray, 2x</li>
+    <li>Ã°Å¸Å’ÂªÃ¯Â¸Â <b>Twisted</b> – Tornado event or pterodactyl, 5x</li>
+    <li>Ã¢Ëœâ‚¬Ã¯Â¸Â <b>Sundried</b> – Heat Wave weather, 85x</li>
+    <li>Ã°Å¸Å’Â¿ <b>Verdant</b> – Scarlet Macaw,spray, 4x</li>
+    <li>Ã°Å¸Å’Â´ <b>Paradisal</b> – Sundried + Verdant, 100x</li>
+    <li>Ã°Å¸Å’Å’ <b>Galactic</b> – Admin event, 120x</li>
+    <li>Ã°Å¸Â§Å  <b>Aurora</b> – Aurora Borealis weather, 90x</li>
+    <li>Ã°Å¸Å’Â§Ã¯Â¸Â <b>Drenched</b> – Tropical Rain weather, 5x</li>
+    <li>Ã°Å¸Å’Â¸ <b>Cloudtouched</b> – Hyacinth Macaw or spray, 5x</li>
+    <li>Ã°Å¸ÂÂ <b>Pollinated</b> – Bee swarm/bees, 3x</li>
+    <li>Ã°Å¸ÂÂ¯ <b>HoneyGlazed</b> – Honey sprinkler/bear bee, 5x</li>
+    <li>Ã°Å¸â€˜Â½ <b>Alienlike</b> – Alienlike admin event, 100x</li>
+    <li>Ã°Å¸ÂÂ³ <b>Fried</b> – Fried rain admin event, 8x</li>
+    <li>Ã°Å¸Ââ€“ <b>Cooked</b> – With cooked owl, 10x</li>
+    <li>Ã°Å¸Â§Â¡ <b>Amber</b> – Raptor or amber spray, 10x</li>
+    <li>Ã°Å¸Å¸Â  <b>OldAmber</b> – Let Ã¢â‚¬Å“AmberÃ¢â‚¬Â age, 20x</li>
+    <li>Ã°Å¸Å¸Â  <b>AncientAmber</b> – Let Ã¢â‚¬Å“OldAmberÃ¢â‚¬Â age, 50x</li>
+    <li>Ã°Å¸â€˜Â¬ <b>Friendbound</b> – Possesing linked friendpots or having 5 friends in-server,70x</li>
+	<li>⛈ <b>Tempestous</b> – Windstruck+Twisted, 12x</li>
+	<li>Ã°Å¸Â§Å¸ <b>Infected</b> – Zombie Admin Mutation ,75x</li>
+	<li>Ã°Å¸Â§Ëœ<b>Tranquil</b> – Zen Hourly Event mutation,Tranquil pets ,20x</li>
+	<li>Ã°Å¸ËœË†<b>Corrupt</b> – Corrupt tree Hourly reset,Corrupt pets ,20x</li>
+	<li>Ã¢ËœÂ¯Ã¯Â¸Â<b>(Corrupt)Chakra</b> – (Corrupt)Kitsune pet ability ,15x</li>
+	<li>Ã¢ËœÂ¯Ã¯Â¸Â<b>HarmonisedChakra</b> – Chakra plus CorruptChakra  ,35x</li>
+	<li>Ã°Å¸Â¦Å <b>(Corrupt)FoxfireChakra</b> – Very rare chance from (Corrupt)kitsune pet , 90x</li>
+	<li>Ã°Å¸Â¦Å <b>HarmonisedFoxfireChakra</b> – Foxfire+CorruptFoxfireChakra , 190x</li>
+	<li>Ã°Å¸Â¦Å <b>AscendedChakra</b> – HarmonisedFoxfire+HarmonisedChakra , 230x</li>
+	<li>Ã¢ËœÂ¢Ã¯Â¸Â<b>Radioactive</b> – Carrot Rocket admin event ,55x</li>
+	<li>Ã¢ËœÂ¢Ã¯Â¸Â<b>Toxic</b> – Cockatrice Pet ability ,15x</li>
+	<li>Ã¢ËœÂ¢Ã¯Â¸Â<b>Acidic</b> – Acid rain weather ,15x</li>
+	<li>Ã°Å¸ÂË†<b>Subzero</b> – Yeti admin event,Travis Kelce admin event ,40x</li>
+	<li>Ã°Å¸ÂË†<b>Jackpot</b> – Travis Kelce admin event ,15x</li>
+	<li>Ã°Å¸ÂË†<b>Blitzshock</b> – Travis Kelce admin event ,50x</li>
+	<li>Ã°Å¸ÂË†<b>Touchdown</b> – Travis Kelce admin event ,105x</li>
+	<li>Ã¢Å¡Â¡ <b>Static</b> – Raiju Pet passive, 8x</li>
+	<li>Ã°Å¸â€”Â¡Ã¯Â¸Â<b>Sliced</b> – Jandel Admin Event, 50x</li>
+	<li>Ã°Å¸Â¥Â£<b>Sauce</b> – Spaghetti Sloth mutation, 3x</li>
+	<li>Ã°Å¸ÂÂ<b>Pasta</b> – Spaghetti Sloth mutation, 3x</li>
+	<li>Ã°Å¸Â§â€ <b>Meatball</b> – Spaghetti Sloth mutation, 3x</li>
+	<li>Ã°Å¸ÂÂÃ¯Â¸Â<b>Spaghetti</b> – Sauce+Pasta+Meatball, 15x</li>
+	<li>Ã°Å¸Å’Â¿<b>Aromatic</b> – Kitchen storm event, 3x</li>
+	<li>Ã°Å¸â€ºÂ¢Ã¯Â¸Â<b>Oil</b> – Flamingo Admin event,Oil rain 15x</li>
+	<li>Ã¢â„¢Â¨Ã¯Â¸Â<b>Boil</b> – Flamingo Admin event,Boil rain, 15x</li>
+	<li>Ã¢Å¡Â¡<b>Junkshock</b> – Flamingo Admin event, 45x</li>
+	<li>Ã°Å¸Å’Â¸ <b>Bloom</b> – Obtained using spray or pet passive, 8x</li>
+	<li>Ã°Å¸Å’â„¢ <b>Eclipsed</b> – From Eclipse weather event, 20x</li>
+	<li>✨ <b>Fortune</b> – From Golden Goose, or spawns on Golden Egg, 50x</li>
+	<li>Ã°Å¸Å¡Â¦<b>Lightcycle</b> – Blood owl Stoplight Admin event, 50x</li>
+	<li>Ã°Å¸Å’â‚¬<b>Cyclonic</b> - Griffin pet mutation, 50x </li> 
+	<li>Ã°Å¸Å’â‚¬<b>Warped</b> - Admin event mutation, 75x </li> 
+	<li>Ã°Å¸Â¥â‚¬<b>Rot</b> - Mandrake Pet Mutation, 8x </li> 
+	<li>Ã°Å¸Â¥â‚¬<b>Gloom</b> - Bloom+Rot mutation, 30x </li> 
+	<li>Ã°Å¸Â§Â <b>Brainrot</b> - Admin event mutation,Lemon Lion pet, 100x </li>
+    <li>Ã°Å¸Ââ€ž<b>Gnomed</b> - Gnome pet mutation, 15x </li>	
+	<li>Ã°Å¸Å’Â¿<b>Beanbound</b> – Hold 4 Beanstalks out during beanbound event, 100x</li>
+	<li>⛈ <b>Maelstrom</b> – Tempestous+Cyclonic, 100x</li>
+	<li>Ã°Å¸Å’Â¸ <b>Glimmering</b> – Fairy event,granted by fairies, 2x</li>
+	<li>Ã°Å¸Å’â‚¬<b>Cosmic</b> - Celestial + Aurora , 240x </li>
+	<li>Ã¢Å¡Â¡<b>Stormcharged</b> - Shocked + Static + Tempestous, 180x </li>
+	<li>Ã¢Å¡Â¡<b>Glitched</b> - Jhai Admin Event, 85x </li>
+	<li>Ã¢ËœÂ¢Ã¯Â¸Â<b>Corrosive</b> – Toxic + Acidic ,40x</li>
+	<li>Ã°Å¸Å’Å’ <b>Abyssal</b> – Voidtouched + Eclipsed, 240x</li>
+	<li>Ã°Å¸â€Â¥ <b>Flaming</b> – Phoenix pet, 25x</li>
+	<li>Ã°Å¸â€Â¥ <b>Blazing</b> – Flaming + Molten, 52x</li>
+	<li>Ã°Å¸â€Â¥ <b>Infernal</b> – Blazing + Meteoric, 180x</li>
+	<li>Ã°Å¸Å’Å’ <b>Enchanted</b> – Admin mutation ,50x</li>
+	<li>✨ <b>Luminous</b> – Sprite pet, Spray, Pet shard, 50x</li>
+	<li>Ã°Å¸Å’Å½<b>Cracked</b> –Earthquake event, 4x</li>
+	<li>Ã°Å¸Ââ€š<b>Fall</b> –Fall event mutation, 4x</li>
+	<li>Ã°Å¸Â¦Â¢<b>Graceful</b> –Swan Pet Mutation, 77x</li>
+	<li>Ã°Å¸Å’Å¸ <b>Gilded</b> – Midas rain admin event, x15 </li>
+	<li>Ã°Å¸â€”Â¡Ã¯Â¸Â<b>Severed</b> – Admin Event, 40x</li>
+	<li>Ã°Å¸Å’Å’ <b>Azure</b> – Mizuchi pet mutation, 75x</li>
+	<li>Ã°Å¸Å’Å’ <b>Astral</b> – Cosmic + Galactic, 365x</li>
+	<li>Ã°Å¸â€Â¥ <b>Sizzled</b> – Cooked + Fried, 18x</li>
+	<li>Ã¢ËœÂ¢ <b> Plagued</b> – Infected + Zombified, 102x</li>
+	<li>Ã°Å¸Â¥â‚¬ <b> Wiltproof</b> – Admin abuse event, 4x</li>
+	<li>✨ <b>Enlightened</b> – Tiger pet ability, 35x</li>
+	<li>Ã°Å¸â€”Â¡ <b>Slashbound</b> – Severed + Sliced, 95x</li>
+	<li>Ã¢ËœÂ¢Ã¯Â¸Â <b>Biohazard</b> – Plagued + Radioactive, 157x</li>
+    <li>Ã°Å¸Å’Â¿ <b>Gourmet</b> – Spaghetti+Aromatic+Sizzled, 37x</li>
+	<li>Ã°Å¸â€ºÂ¢Ã¯Â¸Â <b>Oilboil</b> – Oil+Boil, 30x</li>
+	<li>Ã°Å¸â€˜Â»<b>Ghostly</b> – Great Pumpkin plant or ghostly mutated pets, 25x</li>
+	<li>Ã°Å¸â€˜Â» <b>Spooky</b> – Ghostbear Pet ability, 8x</li>
+	<li>Ã°Å¸Â¦â€¡  <b>Vamp</b> – Bat attack event, 3x</li>
+	<li>Ã¢Å¡Â« <b>Blight</b> – Dark Spriggan pet , 8x</li>
+	<li>Ã¢ËœÂ¢Ã¯Â¸Â <b>Pestilent</b> – Hex Serpent pet, 8x</li>
+	<li>Ã°Å¸Å’Ëœ <b>Umbral</b> – Blight + Pestilent, 30x</li>
+	<li>Ã°Å¸â€˜Â¥ <b>Shadowbound</b> – Umbral + Gloom, 70x</li>
+	<li>Ã°Å¸â€Â´ <b>Moonbled</b> – Moon Marrow event, 25x</li>
+	<li>Ã¢ËœÂ¢Ã¯Â¸Â <b>Contagion</b> – Biohazard + Corrosive, 205x</li>
+	<li>Ã¢Å¡Â« <b>Blackout</b> – Grim Reaper event , 95x</li>
+	<li>Ã°Å¸Â¥â‚¬ <b> Wilted</b> – Weeping branch, 10x</li>
+	<li>Ã°Å¸Â¥â‚¬ <b> Withered</b> – Weeping branch + Time(Like oldamber), 20x</li>
+	<li>Ã°Å¸Â¥â‚¬ <b> Desolate</b> – Weeping branch + More time(Like ancient amber), 50x</li>
+	<li>Ã¢Å¡Â« <b> Necrotic</b> – Ghostly Dark Spriggan ability, 8x</li>
+	<li>Ã°Å¸Â¦â€¡  <b>Batty</b> – Fruits bat attack event, 45x</li>
+	<li>Ã°Å¸Â¦â€¡  <b>Leeched</b> – Glass animals event, 70x</li>
+	<li>Ã°Å¸ÂÅ“Ã¯Â¸Â <b>Terran</b> – Hydra pet ability , 75x</li>
+	<li>Ã°Å¸ÂÅ“Ã¯Â¸Â <b>Stampede</b> – Zebra pet ability, 50x</li>
+	<li>Ã°Å¸ÂÅ“Ã¯Â¸Â <b>Arid</b> – Giraffe pet ability , 6x</li>
+	<li>Ã°Å¸Å’Å’ <b>Mirage</b> – Rhino,Safari Oasis,Trinity Plant,  25x</li>
+	<li>Ã°Å¸Å’Ëœ <b>Nocturnal</b> – Safari Weather Event, 4x</li>
+	<li>Ã°Å¸ÂÂµ <b> Brewed</b> – Giant Cauldron Admin Event, 7x</li>
+	<li>Ã°Å¸Â¥â‚¬ <b> Lush</b> – Lush Sprinkler, 3x</li>
+	<li>⛈ <b> Monsoon</b> – Hippo Pet Ability, 50x</li>
+	<li>Ã°Å¸Å’Å’ <b>Twilight</b> – Safari Weather event,  4x</li>
+
+	
+	
+	
+  </ul>
+</div>
+<script>
+  const showBtn = document.getElementById("showMutationInfoBtn");
+  const closeBtn = document.getElementById("closeMutationModal");
+  const modal = document.getElementById("mutationModal");
+  const overlay = document.getElementById("mutationModalOverlay");
+
+  showBtn.addEventListener("click", () => {
+    modal.style.display = "block";
+    overlay.style.display = "block";
+  });
+
+  closeBtn.addEventListener("click", () => {
+    modal.style.display = "none";
+    overlay.style.display = "none";
+  });
+
+  overlay.addEventListener("click", () => {
+    modal.style.display = "none";
+    overlay.style.display = "none";
+  });
+</script>
+
+<script>
+document.getElementById("sortAlphabeticalBtn").addEventListener("click", () => {
+  const container = document.getElementById("modifiers");
+  const buttons = Array.from(container.querySelectorAll(".modifier-button"));
+
+  buttons.sort((a, b) => {
+    const nameA = a.textContent.toLowerCase();
+    const nameB = b.textContent.toLowerCase();
+    return nameA.localeCompare(nameB);
+  });
+
+  buttons.forEach(btn => container.appendChild(btn));
+});
+</script>
+<script>
+let isSortedByValue = false; // state flag to track sorting
+
+const originalOrder = [...modifiers]; // preserve original order
+
+document.getElementById("sortMutationsBtn").addEventListener("click", () => {
+  const container = document.getElementById("modifiers");
+
+  if (!isSortedByValue) {
+    // Sort by descending value
+    const buttons = Array.from(container.querySelectorAll(".modifier-button"));
+
+    const getValue = id => {
+      if (id === "rainbow") return 99999;
+      if (id === "gold") return 99998;
+	   if (id === "silver") return 99997;
+      return parseFloat(modifierDescriptions[id]?.replace("x", "") || "0");
+    };
+
+    buttons.sort((a, b) => getValue(b.id) - getValue(a.id));
+
+    buttons.forEach(btn => container.appendChild(btn));
+
+    document.getElementById("sortMutationsBtn").textContent = "Revert to Original Order";
+    isSortedByValue = true;
+  } else {
+    // Revert to original order
+    originalOrder.forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) container.appendChild(btn);
+    });
+
+    document.getElementById("sortMutationsBtn").textContent = "Sort by Value (Descending)";
+    isSortedByValue = false;
+  }
+});
+</script>
+
+
+
+ <div style="margin-top: 20px; text-align: center; padding: 20px; color: #666; font-size: 14px;">
+  © 2025 Copyright by iStealth & Kyzer Louge
+</div>
+<script>
+  const plansBtn = document.getElementById('togglePlans');
+  const plansSection = document.getElementById('plansSection');
+
+  plansBtn.addEventListener('click', () => {
+    const isVisible = plansSection.style.display === 'block';
+    plansSection.style.display = isVisible ? 'none' : 'block';
+    plansBtn.textContent = isVisible ? 'Show Future Plans' : 'Hide Future Plans';
+  });
+
+function updateSelectedModifiersDisplay() {
+  const fruitMultiplier = document.getElementById("rainbow")?.classList.contains("active")
+    ? 50 : document.getElementById("gold")?.classList.contains("active") ? 20 :
+	document.getElementById("silver")?.classList.contains("active") ? 5 : 1;
+
+  const modValues = {
+    shocked: 100, frozen: 10, wet: 2, chilled: 2, choc: 2, moonlit: 2, bloodlit: 4,
+    celestial: 120, disco: 125, zombified: 25, plasma: 5, voidtouched: 135,
+    pollinated: 3, honeyglazed: 5, dawnbound: 150, heavenly: 5, cooked: 10,
+    burnt: 4, molten: 25, meteoric: 125, windstruck: 2,alienlike: 100,sundried: 85,
+	verdant: 4, paradisal: 100,twisted: 5,galactic: 120,aurora: 90,
+	cloudtouched: 5, drenched: 5,fried: 8,amber: 10,ceramic: 30,ancientamber: 50,
+	sandy: 3, clay:5,oldamber: 20,tempestous: 12,friendbound: 70,infected: 75,
+	tranquil: 20,chakra: 15,corruptchakra:15,radioactive: 80,foxfire:90,corruptfoxfire:90,corrupt: 20,toxic: 15,
+	subzero: 40,blitzshock: 50,jackpot:15,touchdown:105,static: 8,harmonisedfoxfire: 190,
+	harmonisedchakra: 35,sliced: 50,pasta: 3,sauce: 3,meatball: 3,acidic: 15,aromatic: 3,spaghetti:15,
+	oil: 15,boil: 15,junkshock: 45, bloom: 8,eclipsed: 25,fortune: 50,lightcycle: 50,gnomed: 15,
+	cyclonic:50,brainrot:100,rot:8,warped:75,beanbound: 100,gloom: 30,maelstrom: 100,cosmic: 240,
+	stormcharged: 180,glitched: 85,glimmering: 2,corrosive: 40,abyssal: 240,flaming: 25,luminous: 50,earthquake: 4,
+	ascendedchakra: 230,blazing:52,infernal:180,cracked:4,fall:4,graceful:77,gilded:15,severed:40,
+	azure:75,astral:365,sizzled:18,plagued:102,wiltproof: 4,enlightened:35,slashbound:95,gourmet:37,biohazard:157,
+	oilboil:30,ghostly:25,spooky:8,vamp:3,enchanted: 50,umbral:30,shadowbound:70,moonbled:25,contagion:205,blackout:95,
+	blight: 8,pestilent: 8,wilted:10,withered:20,desolate:50,necrotic: 8,glossy:30,batty:45,leeched:75,terran:75,stampede:50,arid:6,
+	mirage:25,nocturnal:4,volcanic:25,brewed:7,lush:3,monsoon:50,wildfast:5,twilight:4
+  };
+
+  const modColors = {
+    rainbow: 'gold', 
+    gold: 'gold',
+    shocked: '#ffe66d',
+    frozen: '#72bff5',
+    chilled: '#72bff5',
+    wet: '#66b6e3',
+    choc: '#3d2218',
+    moonlit: '#999dff',
+    bloodlit: '#B00000',
+    celestial: '#f04ac3',
+    disco: '#f48fd6',
+    zombified: '#4bb973',
+    plasma: '#9d2d6f',
+    voidtouched: '#D24CFF',
+    pollinated: '#ffaa1c',
+    honeyglazed: '#ffc94d',
+    dawnbound: '#ffccff',
+    heavenly: '#F2EB99',
+    cooked: '#cc6600',
+    burnt: '#1e1e1e',
+    molten: '#e76a0b',
+    meteoric: '#403483',
+	windstruck: '#a2b9d1',
+	sundried: '#cf5d00',
+	alienlike: '#5cc6b1',
+	verdant: '#386f28',
+	paradisal: '#9dc237',
+	galactic: '#a96cd4',
+	sandy: '#d4bf8d',
+	clay: '#966450',
+	ceramic: '#eab892',
+	aurora: '#6258ac',
+	twisted: '#b8b8b8',
+	cloudtouched: '#defcfc',	
+    ancientamber: '#893314',
+	amber: '#ffc000',
+	fried: '#974d1c',
+	oldamber: '#ac6e5e',
+	friendbound: '#e9267e',
+	tempestous: '#8ca0b1',
+	infected: '#43a700',
+	tranquil: '#ffffff',
+	radioactive: '#62ff00',
+	corrupt: '#b0171a',
+	sliced: '#dfdfdf',
+	junkshock: '#93f700',
+    oil: '#32324b',
+    subzero: '#00ffff',
+	jackpot: '#84f570',
+	silver: '#c0c0c0',
+	acidic:'#8cf947',
+	sauce: '#c62d23',
+    boil: '#8aa4cf',
+    aromatic: '#8d8130',
+	touchdown: '#cb5f00',
+    meatball :'#843431',
+    blitzshock: '#00bbef',
+    pasta: '#e5cc84',
+	static: '#fdfddf',
+	spaghetti: '#f8ba8e',
+	bloom: '#97c738',
+	eclipsed: '#24405a',
+	lightcycle: '#ffffff',
+	brainrot: '#fd6b6d',
+    warped: '#bd33fb',
+    maelstrom:' #0f43d7',
+	gloom: '#444564',
+	fortune: '#ffd700',
+	cosmic: '#8b8eca',
+	stormcharged: '#8cbed5',
+    glitched: '#d053c6',
+    glimmering: '#ff87f5',
+	abyssal: '#44136e',
+	infernal: '#81dd62',
+	flaming:'#B44419',
+	cracked:'#70695F',
+	luminous: '#5A90D1',
+	corrosive:'#69DC3D',
+	gnomed:'#3D8CBC',
+
+	
+  };
+
+  let sum = 0;
+  let parts = [];
+  let breakdown = [];
+  let activeMods = [];
+
+  const capitalize = str => str.charAt(0).toUpperCase() + str.slice(1);
+
+
+  if (document.getElementById("rainbow")?.classList.contains("active")) {
+    activeMods.push(`<span class="rainbow-animated">${capitalize("rainbow")}</span>`);
+  } else if (document.getElementById("gold")?.classList.contains("active")) {
+    activeMods.push(`<span style="color:${modColors.gold}; font-weight: bold;">${capitalize("gold")}</span>`);
+  }
+
+  for (const [mod, val] of Object.entries(modValues)) {
+    const el = document.getElementById(mod);
+    if (el?.classList.contains("active")) {
+      sum += val;
+      parts.push(val);
+      breakdown.push("+" + val);
+      let outlineStyle = '';
+if (mod === 'choc' || mod === 'burnt' || mod === 'oil') {
+  outlineStyle = 'text-shadow: 0 0 1px white, 0 0 2px white;';
+}
+activeMods.push(`<span style="color:${modColors[mod] || '#bdfc9a'}; ${outlineStyle}">${capitalize(mod)}</span>`);
+    }
+  }
+
+  const modifierCount = parts.length;
+  const effectiveMultiplier = 1 + sum - modifierCount;
+  const finalMultiplier = fruitMultiplier * effectiveMultiplier;
+
+  const formula = `(${fruitMultiplier} Ãƒâ€” (1 ${breakdown.join(" ")} - ${modifierCount})) Ã¢â€ â€™ (${fruitMultiplier} Ãƒâ€” ( 1 + ${sum} - ${modifierCount})) = x${finalMultiplier}`;
+  document.getElementById("selectedModifiersDisplay").textContent = formula;
+
+
+  const plantName = selectedPlant ? capitalize(selectedPlant) : "???";
+  const weight = document.getElementById("weight").value || "1.00";
+  const breakdownText = `${activeMods.join(" + ")} <span style="color:#ffffff;">${plantName}</span> <span style="color:white;">${weight}kg</span> would cost around:`;
+  document.getElementById("mutationBreakdown").innerHTML = breakdownText;
+}
+
+</script>
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+  const toggleBtn = document.getElementById("toggleValueModeBtn");
+    toggleBtn.classList.add("glow-highlight");
+	  setTimeout(() => {
+    toggleBtn.classList.remove("glow-highlight");
+  }, 30000);
+  const box = document.getElementById("valueToWeightBox");
+  const input = document.getElementById("valueInput");
+  const updateBtn = document.getElementById("updateWeightBtn");
+  let lastUpdate = 0;
+
+  toggleBtn.addEventListener("click", () => {
+    const showing = box.style.display === "block";
+    box.style.display = showing ? "none" : "block";
+    if (!showing) {
+      document.getElementById("weightFromValue").innerText = "±0 kg";
+    }
+  });
+
+  updateBtn.addEventListener("click", () => {
+    const now = Date.now();
+    if (now - lastUpdate < 500) return; // throttle to 1 call per 500ms
+    lastUpdate = now;
+
+    calculateWeightFromValue();
+  });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Desktop only – mobile UI unchanged
+  if (window.innerWidth < 900) return;
+
+  const container = document.getElementById('categoryButtons');
+  if (!container) return;
+
+  // Collect existing buttons
+  const buttons = Array.from(container.querySelectorAll('.category-toggle-button'));
+  const byLabel = new Map(buttons.map(b => [b.textContent.trim(), b]));
+
+  // Titles that must remain as top-level buttons
+  const KEEP_LABELS = ['All', 'BaseValue', 'Seed Shop'];
+
+  // Event categories to move into dropdown (only if they exist)
+  const EVENT_TITLES = [
+    'Exotic Seed Pack',
+    'Daily/Ascension Rewards',
+    'Easter Event',
+    'Event Seed Pack',
+    'Night Event',
+    'Bee Event',
+    'Summer Event',
+    'Prehistoric Event',
+    'Zen Update',
+    'Cooking Update',
+    'Beanstalk Event',
+    'Fairy Event',
+    'Fall Event',
+    'Seed Tiers Event',
+    'Halloween Event',
+    'Safari Event'
+  ];
+
+  // Build dropdown shell with a trigger that matches your category buttons
+  const ddWrap = document.createElement('div');
+  ddWrap.className = 'events-dropdown';
+
+  const ddBtn = document.createElement('button');
+  ddBtn.type = 'button';
+  ddBtn.className = 'category-toggle-button';     // Ã°Å¸â€˜Ë† matches your category buttons
+  ddBtn.textContent = 'Plants by Events Ã¢â€“Â¾';
+
+  const ddMenu = document.createElement('div');
+  ddMenu.className = 'events-menu';
+
+  // Hide original event buttons and add them as dropdown items
+  let added = 0;
+  EVENT_TITLES.forEach(name => {
+    const original = byLabel.get(name);
+    if (!original) return;
+
+    // Hide original in the row, but keep its behavior
+    original.style.display = 'none';
+
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.textContent = name;
+    item.addEventListener('click', () => {
+      original.click();                 // trigger original logic
+      // set active-state parity (optional)
+      container.querySelectorAll('.category-toggle-button').forEach(b => b.classList.remove('active'));
+      ddBtn.classList.add('active');
+      ddMenu.classList.remove('show');
+      // Optional: show last-chosen label on the trigger
+      // ddBtn.textContent = name + ' Ã¢â€“Â¾';
+    });
+    ddMenu.appendChild(item);
+    added++;
+  });
+
+  if (!added) return; // no events found; bail
+
+const positionMenu = () => {
+  // Make it measurable
+  ddMenu.style.visibility = 'hidden';
+  ddMenu.classList.add('portal', 'show');
+
+  const rect = ddBtn.getBoundingClientRect();
+
+  // Width: at least trigger width; clamp so it never overflows viewport
+  const menuMaxWidth = window.innerWidth - 16; // 8px paddings both sides
+  const desiredWidth = Math.max(rect.width, 240);
+  const effectiveWidth = Math.min(desiredWidth, menuMaxWidth);
+  ddMenu.style.minWidth = effectiveWidth + 'px';
+
+  // Height: respect CSS max-height (e.g. 60vh) and clamp to viewport
+  // If you already have .events-menu { max-height: 60vh; }, mirror it in px here:
+  const cssMax = Math.floor(window.innerHeight * 0.60); // 60vh in px
+  ddMenu.style.maxHeight = cssMax + 'px';
+
+  // Now measure using the applied constraints
+  const menuWidth = ddMenu.offsetWidth || effectiveWidth;
+  const rawHeight = ddMenu.scrollHeight;
+  const effectiveHeight = Math.min(rawHeight, cssMax, window.innerHeight - 16);
+
+  // Default: open below with a small gap
+  let left = rect.left;
+  let topBelow = rect.bottom + 6;
+
+  // Right overflow clamp
+  const maxLeft = window.innerWidth - menuWidth - 8;
+  if (left > maxLeft) left = Math.max(8, maxLeft);
+  if (left < 8) left = 8;
+
+  // Decide below vs above with robust clamping
+  const fitsBelow = topBelow + effectiveHeight <= window.innerHeight - 8;
+  let top;
+  if (fitsBelow) {
+    top = topBelow;
+  } else {
+    // Open above if thereÃ¢â‚¬â„¢s room; otherwise clamp inside viewport
+    const topAbove = rect.top - effectiveHeight - 6;
+    if (topAbove >= 8) {
+      top = topAbove;
+    } else {
+      // Not enough space above or below Ã¢â‚¬â€ pin inside the viewport
+      top = Math.max(8, Math.min(topBelow, window.innerHeight - effectiveHeight - 8));
+    }
+  }
+
+  ddMenu.style.left = left + 'px';
+  ddMenu.style.top  = top  + 'px';
+  ddMenu.style.visibility = '';
+};
+
+  const openMenu = () => {
+    ddMenu.classList.add('portal', 'show');
+    positionMenu();
+    window.addEventListener('scroll', onViewportChange, { passive: true });
+    window.addEventListener('resize', onViewportChange, { passive: true });
+  };
+
+  const closeMenu = () => {
+    ddMenu.classList.remove('portal', 'show');
+    window.removeEventListener('scroll', onViewportChange);
+    window.removeEventListener('resize', onViewportChange);
+  };
+
+  const onViewportChange = () => {
+    if (ddMenu.classList.contains('show')) positionMenu();
+  };
+
+  // Open/close on trigger
+  ddBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (ddMenu.classList.contains('show')) closeMenu();
+    else openMenu();
+  });
+
+  // Close when clicking outside or pressing Escape
+  document.addEventListener('click', (e) => {
+    if (!ddMenu.contains(e.target) && !ddBtn.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+ddWrap.appendChild(ddBtn);
+ddWrap.appendChild(ddMenu);
+
+  // Ã¢â‚¬â€Ã¢â‚¬â€ Enforce exact order: All, BaseValue, Seed Shop, [dropdown], then the rest Ã¢â‚¬â€Ã¢â‚¬â€
+
+  // Move the three to the very front in the specified order
+  // (prepend in reverse so final order is correct)
+  ['Seed Shop','BaseValue','All'].forEach(label => {
+    const btn = byLabel.get(label);
+    if (btn) container.prepend(btn);
+  });
+
+  // Insert dropdown right after Seed Shop
+  const seedShopBtn = byLabel.get('Seed Shop') || byLabel.get('BaseValue') || byLabel.get('All');
+  if (seedShopBtn) {
+    seedShopBtn.insertAdjacentElement('afterend', ddWrap);
+  } else {
+    container.prepend(ddWrap);
+  }
+});
+</script>
+
+
+</body>
+</head>
+</html>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"6697a49dbbc641c1abf2cc8dbb6a19dc","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99ec0a2ced025af9',t:'MTc2MzE4MTMwMw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
