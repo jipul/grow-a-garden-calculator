@@ -42,8 +42,9 @@ echo ""
 echo -e "${CYAN}Step 1: Initialize Git Repository${NC}"
 if [ ! -d .git ]; then
     git init
-    git config user.name "Grow a Garden Calculator"
-    git config user.email "deploy@growagarden.local"
+    git config user.name "jjpul"
+    git config user.email "irfanmaksudi99@gmail.com"
+
     echo -e "${GREEN}✅ Git repository initialized${NC}"
 else
     echo -e "${GREEN}✅ Git repository already exists${NC}"
